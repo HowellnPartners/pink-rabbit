@@ -551,7 +551,7 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
         <div class="hero-main">
           <p class="eyebrow">Where we are</p>
           <h1>December is <em>the Holiday Edit</em>.</h1>
-          <p>Two ads are running side by side. Any 3 lash styles for $60 went live on 7 December, and the holiday images on 8 December: Santa first, then the ornaments, then the red bow. Everything is full price, with free shipping and a surprise gift on orders over $50. So far they have brought 3 sales from $271.07, and the latest figures are below.</p>
+          <p>Two ads are running side by side. Any 3 lash styles for $60 went live on 7 December, and the holiday images on 8 December: Santa first, then the ornaments, then the red bow. Everything is full price, with free shipping and a surprise gift on orders over $50. So far they have brought 6 sales from $526.91, and the latest figures are below.</p>
           <div class="hero-phases">
             <span class="phase">15&#8211;30 Sep &#183; Flights complete</span>
             <span class="phase">30 Sep &#8211; 10 Nov &#183; Perfect Lash</span>
@@ -1061,7 +1061,7 @@ const CAMPAIGNS = [
       {n:'Red bow', when:'21\u201327 Dec', p:'Good things come in pink \ud83c\udf80 Handmade lashes with the dimension of extensions. A little something for you, just in time for New Year\u2019s.', h:'A Little Something for You', d:'Free shipping + a gift over $50'}
     ],
     testing:'Which holiday image and message people respond to. Each image runs for a week, so we compare them on link clicks: at this budget each one brings too few sales to tell apart. The ornaments week carries the order-by-21-December message for Christmas delivery. The red bow runs after the cutoff, as a treat for yourself ahead of New Year\u2019s. Every ad leads on the artistry: 100% handmade, wispy and lightweight, with the dimension of lash extensions.',
-    result:'Santa: $140.09 spent \u00b7 1 purchase \u00b7 813 reached, each seen 1.8 times on average',
+    result:'Santa: $224.81 spent \u00b7 2 purchases at $112.41 each \u00b7 1,189 reached \u00b7 Ornaments: $109.12 spent \u00b7 2 purchases at $54.56 each \u00b7 929 reached',
     creative:['creative/web/hol-santa.jpg?v=2','creative/web/hol-ornaments.jpg?v=2','creative/web/hol-bow.jpg?v=2'] },
   { name:'December Branding', base:'Campaign 09', platform:'Meta', status:'live', liveSince:'2026-12-07',
     objective:'Website Sales',
@@ -1080,7 +1080,7 @@ const CAMPAIGNS = [
       {n:'The kit', when:'28\u201331 Dec', p:'\u2019Tis the season for lashes \ud83d\udc97 Everything you need for the lash extension look at home. 100% handmade, wispy and lightweight.', h:'DIY Lashes That Don\u2019t Look DIY', d:'Free shipping + a gift over $50'}
     ],
     testing:'The steady ad behind the holiday images. The 3-for-$60 bundle runs through Christmas, when gifting is at its peak; the full kit closes out the year once the holiday images finish.',
-    result:'3 for $60: $130.98 spent \u00b7 2 purchases at $65.49 each \u00b7 914 reached, each seen 2.1 times on average',
+    result:'3 for $60: $192.98 spent \u00b7 2 purchases at $96.49 each \u00b7 1,364 reached, each seen 2.1 times on average',
     creative:['creative/web/dec-3for60.jpg','creative/web/dec-kit.jpg'] }
 ];
 
@@ -1616,16 +1616,20 @@ const tipAttr = o => ' data-k="' + (TIPS.push(o) - 1) + '"';
 /* ---------- performance ----------
    Latest pull from Ads Manager. Update these after each report. */
 const METRICS = {
-  window:'December so far (7\u201314 Dec) \u00b7 top row the holiday ad (Santa), bottom row 3 for $60',
+  window:'December so far (7\u201318 Dec) \u00b7 rows: Santa, the ornaments, 3 for $60',
   tiles:[
-    ['Santa \u00b7 spent','$140.09','8\u201314 Dec'],
-    ['Santa \u00b7 purchases','1','first week'],
-    ['Santa \u00b7 cost per purchase','$140.09','from one sale'],
-    ['Santa \u00b7 reach','813','each seen 1.8 times'],
-    ['3 for $60 \u00b7 spent','$130.98','7\u201314 Dec'],
-    ['3 for $60 \u00b7 purchases','2','first week'],
-    ['3 for $60 \u00b7 cost per purchase','$65.49','per sale'],
-    ['3 for $60 \u00b7 reach','914','each seen 2.1 times']
+    ['Santa \u00b7 spent','$224.81','8\u201318 Dec'],
+    ['Santa \u00b7 purchases','2','finished 18 Dec'],
+    ['Santa \u00b7 cost per purchase','$112.41','per sale'],
+    ['Santa \u00b7 reach','1,189','each seen 2.0 times'],
+    ['Ornaments \u00b7 spent','$109.12','15\u201318 Dec'],
+    ['Ornaments \u00b7 purchases','2','first four days'],
+    ['Ornaments \u00b7 cost per purchase','$54.56','lowest in December'],
+    ['Ornaments \u00b7 reach','929','each seen 1.9 times'],
+    ['3 for $60 \u00b7 spent','$192.98','7\u201318 Dec'],
+    ['3 for $60 \u00b7 purchases','2','none new this week'],
+    ['3 for $60 \u00b7 cost per purchase','$96.49','per sale'],
+    ['3 for $60 \u00b7 reach','1,364','each seen 2.1 times']
   ]
 };
 $('#metricTiles').innerHTML = METRICS.tiles.map(function(t){
@@ -1637,6 +1641,8 @@ $('#perfHint').textContent = METRICS.window;
 /* ---------- running log ----------
    Newest first. Add an entry each time there is something worth recording. */
 const LOG = [
+  {d:'19 Dec', by:'Brooke', t:'Santa finishes, the ornaments start strong',
+   b:'Santa finished on 18 December: $224.81 spent and 2 sales at $112.41 each, reaching 1,189 people. The ornaments went live on 15 December and matched that in four days: 2 sales at $54.56 each from $109.12, the lowest cost per sale in December so far, reaching 929 people. The 3-for-$60 ad has spent $192.98 since 7 December and brought 2 sales at $96.49 each, with no new sales this week. Across December the ads have spent $526.91 and brought 6 sales, about $88 each. The ornaments run to 20 December, the last days to order for Christmas delivery, and the red bow takes over on 21 December.'},
   {d:'15 Dec', by:'Brooke', t:'The first week of December',
    b:'Both December ads are live. Any 3 lash styles for $60 went live on 7 December and the Santa image on 8 December. In their first week they spent $271.07 between them and brought 3 sales, about $90 each. The 3-for-$60 ad is doing the work so far: 2 sales at $65.49 each from $130.98, reaching 914 people. Santa brought 1 sale from $140.09 and reached 813 people. That is a better start than Black Friday, where $486.24 brought one sale, but still above November\u2019s carousel at $46.03 a sale. One week and three sales are too few to call a winner, and both ads are still in Meta\u2019s learning phase. People have seen each ad about twice on average, so neither is wearing out. The ornaments went live on 15 December with the order-by-21-December message for Christmas delivery, and Santa stays on until the end of 18 December while they get going. For the final stretch to Christmas, the ornaments and the 3-for-$60 ad each run at $30 a day.'},
   {d:'3 Dec', by:'Brooke', t:'The December plan: the Holiday Edit',
