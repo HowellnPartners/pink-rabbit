@@ -577,12 +577,21 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
       </div>
 
       <div class="sec">
+        <div class="sec-head"><h3>January &amp; February</h3><p class="hint">A pause on digital ads, a focus on email and social</p></div>
+        <div class="grid g3">
+          <div class="card tint-sugar"><p class="eyebrow">Paused</p><h4>Digital ads</h4><p style="font-size:12px;line-height:1.65;color:#6E5236">Ads run through 31 December, then pause.</p></div>
+          <div class="card tint-blush"><p class="eyebrow">Focus</p><h4>Email marketing</h4><p style="font-size:12px;line-height:1.65;color:#7A3A4A">Reaching the people who already know Pink Rabbit.</p></div>
+          <div class="card tint-cloud"><p class="eyebrow">Focus</p><h4>Social media</h4><p style="font-size:12px;line-height:1.65;color:#3E5A85">Building traction first, then boosting some of the posts.</p></div>
+        </div>
+        <p class="aud-small">This hub will also become the home for social media and the marketing calendar.</p>
+      </div>
+
+      <div class="sec">
         <div class="sec-head"><h3>Meta performance</h3><p class="hint" id="perfHint">First numbers land Wednesday 16 September, the day after launch</p></div>
         <div class="grid g4" id="metricTiles"></div>
         <div class="readnote">
           <p class="eyebrow">How to read these</p>
-          <p>These are the final Black Friday figures, 20&#8211;30 November. The top row is 15% off sitewide (Campaign 06), all three of its ads together, including the last-day Cyber Monday version. The bottom row is any 3 lash styles for $60 (Campaign 07), which was paused before the end of the sale.</p>
-          <p>One sale is too few to say which offer people prefer. What it does show is that the discount did not bring sales at a lower cost than the November full-price ads. The earlier campaigns&#8217; final figures are on the Campaigns page.</p>
+          <p>Each row is one December ad: Santa, the ornaments, then any 3 lash styles for $60. Earlier campaigns&#8217; final figures are on the Campaigns page.</p>
         </div>
       </div>
 
@@ -625,7 +634,7 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
       </div>
 
       <div class="sec">
-        <div class="sec-head"><h3>Why we&#8217;re rolling out channels in phases</h3><p class="hint">Meta first &#183; Google and Pinterest are on hold</p></div>
+        <div class="sec-head"><h3>Why we&#8217;re rolling out channels in phases</h3><p class="hint">Meta first &#183; Google is on hold</p></div>
         <div class="grid g2">
           <div class="card" id="whyBox"></div>
           <div style="display:grid;gap:14px;align-content:start">
@@ -859,7 +868,7 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
       </div>
 
       <div class="sec">
-        <div class="sec-head"><h3>Phase by phase</h3><p class="hint">The same 90 days, written out</p></div>
+        <div class="sec-head"><h3>Phase by phase</h3><p class="hint">The first 90 days, and what comes next</p></div>
         <div class="road" id="roadmap"></div>
       </div>
 
@@ -1175,9 +1184,9 @@ const pct = d => ((toDate(d) - T0) / SPAN) * 100;
 /* ---------- routing: every section is a real page ---------- */
 const TITLES = {
   dashboard:['Dashboard','The Holiday Edit \u00b7 7\u201331 December'],
-  campaigns:['Campaigns','Meta only \u00b7 Google and Pinterest on hold'],
+  campaigns:['Campaigns','Meta only \u00b7 Google on hold'],
   audience :['Audience','Who we reach \u00b7 who buys \u00b7 what each ad is teaching us'],
-  timeline :['Timeline','The first 90 days and December \u00b7 September \u2013 December 2026'],
+  timeline :['Timeline','September 2026 \u2013 February 2027'],
   notes    :['Notes','Goes to Brooke and Abby together']
 };
 const HASH  = {'__portal':'#','dashboard':'#dashboard','campaigns':'#campaigns','audience':'#audience','timeline':'#timeline','notes':'#notes'};
@@ -1257,7 +1266,6 @@ const READY = [
   ['Competitor &amp; audience research','DIY and cluster-lash category \u2014 positioning, offers, creative angles and price laddering.','Howell\u2019n','live','Done','done'],
   ['Product samples to Brooke','Samples received.','Pink Rabbit','live','Received','done'],
   ['Google Ads','On hold. Everything is running on Meta for now, so there is nothing to set up or accept. Nothing on Google starts without agreeing a date with you first.','Your call','prop','On hold','proposed'],
-  ['Pinterest','On hold. Still our recommendation, but the budget stays on Meta for now rather than being split. Revisited when Meta plateaus or the budget grows.','Your call','prop','On hold','proposed'],
   ['Google Analytics 4 access','Granted for brooke@howellnmedia.com and abigail@howellnmedia.com \u2014 revenue is attributed by channel from day one.','Pink Rabbit','live','Done','done'],
   ['Meta partner access','Accepted. Pink Rabbit keeps ownership of the ad account, Page, Instagram and Pixel \u2014 we have partner access only.','Pink Rabbit','live','Done','done'],
   ['Creative Drive','First batch received 10 Sep. More uploading from Pink Rabbit.','Pink Rabbit','live','Received','done'],
@@ -1279,7 +1287,7 @@ $('#readyList').innerHTML = READY.map(r =>
 })();
 
 /* ---------- campaigns ---------- */
-const PLATFORM_COLOR = { Meta:'#1877F2', Pinterest:'#E60023', Google:'#34A853' };
+const PLATFORM_COLOR = { Meta:'#1877F2', Google:'#34A853' };
 function campCard(c, wide){
   const slots = Array.from({length: c.creative.length || 3}, (x,i) => i).map(function(i){
     const src = c.creative[i];
@@ -1392,8 +1400,7 @@ $('#plannedCampaigns').className = 'grid g2';
 /* ---------- why we roll out channels in phases ---------- */
 const PHASES = [
   ['Meta \u2014 September 15','plan','Our first priority is creating demand. Pink Rabbit needs to get in front of potential customers before we can expect them to search for the brand. Meta allows us to introduce the product through highly visual creative, test different audiences and messaging, and begin building valuable first-party campaign data.'],
-  ['Pinterest \u2014 on hold','prop','Next, we expand into visual discovery and inspiration. Beauty, style and how-to content naturally fit the way people use Pinterest. We\u2019ll install tracking ahead of launch so we\u2019re already collecting useful website behavior while Meta is running.','Pinterest is on hold. Meta is working and still getting cheaper, so November concentrates there rather than splitting a small budget across two channels. We revisit Pinterest when Meta plateaus or the budget grows.'],
-  ['Google \u2014 on hold','hold','Google becomes our demand-capture channel. By this point, Pink Rabbit has had weeks of exposure through Meta and Pinterest, while Google allows us to reach people actively searching for lashes, relevant products and Pink Rabbit itself. It also positions the brand for stronger Q4 purchase intent.','Google is not running right now. Everything is on Meta, and nothing on Google is set up until we agree a date with you.']
+  ['Google \u2014 on hold','hold','Google becomes our demand-capture channel. By this point, Pink Rabbit has had weeks of exposure through Meta, while Google allows us to reach people actively searching for lashes, relevant products and Pink Rabbit itself. It also positions the brand for stronger Q4 purchase intent.','Google is not running right now. Everything is on Meta, and nothing on Google is set up until we agree a date with you.']
 ];
 const PHASE_TAG = {
   plan:'<span class="pill live">In your plan</span>',
@@ -1430,7 +1437,7 @@ const DAY = 100 / (SPAN / 86400000);            // one day, as a percentage of t
 const mid = d => pct(d) + DAY / 2;              // centre of a day, for dots and diamonds
 
 /* Bars are phases of work -- hovering one lists what happens in it.
-   dots = dated deliverables. proposed:true = not in the signed plan (Pinterest), drawn dashed. */
+   dots = dated deliverables. proposed:true = not in the signed plan, drawn dashed. */
 const LANES = [
   {name:'Strategy + research', color:'#F2C3CE', sub:'Competitor analysis \u00b7 positioning \u00b7 audiences \u00b7 rollout planning', bars:[
     {n:'Research + strategy', s:'2026-09-01', e:'2026-09-11', tone:'blush',
@@ -1518,7 +1525,8 @@ const ROADMAP = [
   {when:'Nov 20\u201330', phase:'Black Friday \u2192 Cyber Monday', what:['15% off sitewide','Any 3 lash styles for $60','All orders ship free \u00b7 a surprise gift on orders over $50','Ends midnight on Cyber Monday']},
   {when:'Dec 8\u201327', phase:'The Holiday Edit', what:['Santa, Dec 8\u201318','Ornaments, Dec 15\u201319 \u00b7 order by Dec 21','Red bow, Dec 23\u201327','Free shipping + a surprise gift on orders over $50']},
   {when:'Dec 7\u201331', phase:'December Branding', what:['Any 3 lash styles for $60, Dec 7\u201327','The full kit, Dec 28\u201331']},
-  {when:'Week of Dec 14', phase:'90-Day Review', ms:true, what:['Full performance analysis','Meta and Shopify sales side by side','CPA/ROAS','Winning creative/products/audiences']}
+  {when:'Week of Dec 14', phase:'90-Day Review', ms:true, what:['Full performance analysis','Meta and Shopify sales side by side','CPA/ROAS','Winning creative/products/audiences']},
+  {when:'Jan \u2013 Feb', phase:'Email + Social', what:['Digital ads paused','Email marketing','Social media','Boosted posts to follow']}
 ];
 
 const fmtDate = d => toDate(d).toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric'});
@@ -1642,6 +1650,8 @@ $('#perfHint').textContent = METRICS.window;
 /* ---------- running log ----------
    Newest first. Add an entry each time there is something worth recording. */
 const LOG = [
+  {d:'23 Dec', by:'Brooke', t:'January and February: email and social',
+   b:'Digital ads pause after 31 December. In January and February we shift to email marketing and social media to build traction, and later boost some of the social posts. This hub will also become the home for social media and the marketing calendar.'},
   {d:'23 Dec', by:'Brooke', t:'The ornaments finish, the red bow is next',
    b:'December so far: $565.71 spent and 6 sales, about $94 each. The ornaments did best, with 2 sales at $62.16 each from $124.31, reaching 1,071 people. The 3-for-$60 ad has brought 2 sales at $106.77 each from $213.53, and Santa finished with 2 sales at $113.94 each from $227.87. There have been no new sales since 18 December. Six sales are too few to call a winner, but the ornaments also brought the cheapest clicks: $1.88 each, against $3.21 for Santa and $3.39 for 3 for $60. The ornaments stopped on 19 December and the 3-for-$60 ad reached its end date on 21 December, so there was a short gap with no ads running. From 23 December the red bow and the 3-for-$60 ad run to 27 December, then the full kit closes out the year from 28 to 31 December.'},
   {d:'19 Dec', by:'Brooke', t:'Santa finishes, the ornaments start strong',
