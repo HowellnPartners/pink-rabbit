@@ -41,10 +41,13 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .portal h1 em{font-style:italic;color:var(--rose)}
 .portal .sub{margin-top:11px;font-size:13px;color:var(--ink-soft);max-width:52ch;line-height:1.6}
 .portal .rule{width:40px;height:2px;background:var(--rose);border-radius:2px;margin:clamp(16px,2.6vh,26px) 0 clamp(18px,2.8vh,28px)}
-.portal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:100%;max-width:1060px;text-align:left}
+.portal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:1060px;text-align:left}
 .pcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 18px 18px;display:flex;flex-direction:column;gap:7px;text-align:center;
   transition:transform .28s cubic-bezier(.4,0,.2,1), box-shadow .28s, border-color .28s;box-shadow:var(--shadow)}
 .pcard:hover{transform:translateY(-4px);border-color:var(--blush-deep);box-shadow:0 1px 2px rgba(26,21,18,.04),0 20px 40px -22px rgba(178,62,88,.34)}
+.pcard.soon{background:transparent;border-style:dashed;box-shadow:none}
+.pcard.soon:hover{transform:none;border-color:var(--line);box-shadow:none}
+.pcard.soon .go{color:var(--ink-mute)}
 .pcard .chip{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:4px;align-self:center}
 .pcard h3{font-size:12.5px;font-weight:600;letter-spacing:.01em}
 .pcard p{font-size:11.5px;color:var(--ink-mute);line-height:1.5}
@@ -60,7 +63,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .pcard p{font-size:13.5px;line-height:1.55;max-width:26ch;margin:0 auto}
   .pcard .go{font-size:12px;padding-top:14px}
 }
-@media(max-width:760px){.portal{min-height:0;padding:44px 20px}.portal-grid{grid-template-columns:repeat(2,1fr);max-width:460px}.portal-grid .pcard:last-child{grid-column:span 2}}
+@media(max-width:760px){.portal{min-height:0;padding:44px 20px}.portal-grid{grid-template-columns:repeat(2,1fr);max-width:460px}}
 
 /* ====== APP SHELL ====== */
 .shell{grid-template-columns:224px 1fr;min-height:100vh;padding:14px;gap:14px}
@@ -359,6 +362,9 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
 .compose textarea{min-height:112px;resize:vertical;line-height:1.55}
 .seg{display:flex;gap:5px;flex-wrap:wrap}
 .seg button{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11px;color:var(--ink-mute);transition:.2s}
+.adtabs{padding:0 8px 22px}
+.adtabs[hidden]{display:none}
+.seg.adtabs button{font-size:12.5px;padding:9px 18px}
 .seg button.on{background:var(--ink);border-color:var(--ink);color:#F6EFEA;font-weight:500}
 .btn{width:100%;margin-top:18px;background:var(--rose);color:#fff;border-radius:999px;padding:12px;font-size:12.5px;font-weight:600;transition:background .2s}
 .btn:hover{background:var(--rose-deep)}
@@ -448,6 +454,13 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
   .rail button.nav{font-size:8.5px}
   .g4{gap:8px}
 }
+@media(max-width:560px){
+  .adtabs{flex-wrap:nowrap;gap:4px;padding:0 0 16px}
+  .seg.adtabs button{flex:1 1 auto;font-size:11.5px;padding:8px 6px}
+  .pcard{display:grid;grid-template-columns:auto 1fr;gap:2px 13px;text-align:left}
+  .pcard .chip{grid-row:1 / span 2}
+  .pcard p{margin:0;max-width:none}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -475,29 +488,23 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
   <div class="rule"></div>
   <div class="portal-grid">
     <button class="pcard" data-go="dashboard">
-      <span class="chip" style="background:#F8DCE2;color:#B23E58"><svg width="16" height="16"><use href="#i-grid"/></svg></span>
-      <h3>Dashboard</h3>
-      <p>Every metric we track, in one place.</p>
+      <span class="chip" style="background:#F8DCE2;color:#B23E58"><svg width="16" height="16"><use href="#i-target"/></svg></span>
+      <h3>Digital Ad Campaigns</h3>
+      <p>Results, campaigns, audience and timeline.</p>
       <span class="go">Open &rarr;</span>
     </button>
-    <button class="pcard" data-go="campaigns">
-      <span class="chip" style="background:#D9E2F0;color:#3E5A85"><svg width="16" height="16"><use href="#i-target"/></svg></span>
-      <h3>Campaigns</h3>
-      <p>What&#8217;s running right now, and the creative behind it.</p>
-      <span class="go">Open &rarr;</span>
-    </button>
-    <button class="pcard" data-go="audience">
-      <span class="chip" style="background:#EADACA;color:#6E5236"><svg width="16" height="16"><use href="#i-users"/></svg></span>
-      <h3>Audience</h3>
-      <p>Who we reach, who buys, and what each ad is teaching us.</p>
-      <span class="go">Open &rarr;</span>
-    </button>
-    <button class="pcard" data-go="timeline">
+    <div class="pcard soon">
+      <span class="chip" style="background:#D9E2F0;color:#3E5A85"><svg width="16" height="16"><use href="#i-users"/></svg></span>
+      <h3>Social Media</h3>
+      <p>Our focus for January and February.</p>
+      <span class="go">Coming soon</span>
+    </div>
+    <div class="pcard soon">
       <span class="chip" style="background:#F6E6B4;color:#8A6D1E"><svg width="16" height="16"><use href="#i-cal"/></svg></span>
-      <h3>Timeline</h3>
-      <p>Every milestone of the first 90 days.</p>
-      <span class="go">Open &rarr;</span>
-    </button>
+      <h3>Marketing Calendar</h3>
+      <p>Email and social, all in one place.</p>
+      <span class="go">Coming soon</span>
+    </div>
     <button class="pcard" data-go="notes">
       <span class="chip" style="background:#1A1512;color:#F6EFEA"><svg width="16" height="16"><use href="#i-chat"/></svg></span>
       <h3>Notes</h3>
@@ -516,10 +523,7 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
       <span>Client Portal</span>
     </div>
     <nav>
-      <button class="nav on" data-go="dashboard"><svg class="ic"><use href="#i-grid"/></svg>Dashboard</button>
-      <button class="nav" data-go="campaigns"><svg class="ic"><use href="#i-target"/></svg>Campaigns</button>
-      <button class="nav" data-go="audience"><svg class="ic"><use href="#i-users"/></svg>Audience</button>
-      <button class="nav" data-go="timeline"><svg class="ic"><use href="#i-cal"/></svg>Timeline</button>
+      <button class="nav on" data-go="dashboard"><svg class="ic"><use href="#i-target"/></svg>Digital Ad Campaigns</button>
       <button class="nav" data-go="notes"><svg class="ic"><use href="#i-chat"/></svg>Notes</button>
       <div class="grp">&nbsp;</div>
       <button class="nav" data-go="__portal"><svg class="ic"><use href="#i-back"/></svg>Home</button>
@@ -545,20 +549,21 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
       </div>
     </div>
 
+    <!-- Digital Ad Campaigns: four sections under one menu item -->
+    <div class="seg adtabs" id="adTabs" hidden>
+      <button type="button" data-go="dashboard">Dashboard</button>
+      <button type="button" data-go="campaigns">Campaigns</button>
+      <button type="button" data-go="audience">Audience</button>
+      <button type="button" data-go="timeline">Timeline</button>
+    </div>
+
     <!-- ========== DASHBOARD ========== -->
     <section class="panel on" id="p-dashboard">
       <div class="hero">
         <div class="hero-main">
           <p class="eyebrow">Where we are</p>
           <h1>December is <em>the Holiday Edit</em>.</h1>
-          <p>Two ads are running side by side. Any 3 lash styles for $60 went live on 7 December, and the holiday images on 8 December: Santa first, then the ornaments, and now the red bow. Everything is full price, with free shipping and a surprise gift on orders over $50. So far they have brought 6 sales from $565.71, and the latest figures are below.</p>
-          <div class="hero-phases">
-            <span class="phase">15&#8211;30 Sep &#183; Flights complete</span>
-            <span class="phase">30 Sep &#8211; 10 Nov &#183; Perfect Lash</span>
-            <span class="phase">4&#8211;18 Nov &#183; Video + carousel tests</span>
-            <span class="phase">20&#8211;30 Nov &#183; Black Friday</span>
-            <span class="phase now">7&#8211;31 Dec &#183; The Holiday Edit</span>
-          </div>
+          <p>The red bow and any 3 lash styles for $60 run to 27 December, then the full kit closes out the year. December has brought 6 sales from $565.71 so far.</p>
         </div>
         <div class="hero-side">
           <div class="big-count">
@@ -578,7 +583,7 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
 
       <div class="sec">
         <div class="sec-head"><h3>January &amp; February</h3><p class="hint">A pause on digital ads, a focus on email and social</p></div>
-        <div class="grid g3">
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
           <div class="card tint-sugar"><p class="eyebrow">Paused</p><h4>Digital ads</h4><p style="font-size:12px;line-height:1.65;color:#6E5236">Ads run through 31 December, then pause.</p></div>
           <div class="card tint-blush"><p class="eyebrow">Focus</p><h4>Email marketing</h4><p style="font-size:12px;line-height:1.65;color:#7A3A4A">Reaching the people who already know Pink Rabbit.</p></div>
           <div class="card tint-cloud"><p class="eyebrow">Focus</p><h4>Social media</h4><p style="font-size:12px;line-height:1.65;color:#3E5A85">Building traction first, then boosting some of the posts.</p></div>
@@ -588,26 +593,12 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
 
       <div class="sec">
         <div class="sec-head"><h3>Meta performance</h3><p class="hint" id="perfHint">First numbers land Wednesday 16 September, the day after launch</p></div>
-        <div class="grid g4" id="metricTiles"></div>
-        <div class="readnote">
-          <p class="eyebrow">How to read these</p>
-          <p>Each row is one December ad: Santa, the ornaments, then any 3 lash styles for $60. Earlier campaigns&#8217; final figures are on the Campaigns page.</p>
-        </div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))" id="metricTiles"></div>
       </div>
 
       <div class="sec">
         <div class="sec-head"><h3>Access &amp; setup</h3><p class="hint" id="readyHint"></p></div>
         <div class="ready" id="readyList"></div>
-      </div>
-
-      <div class="sec">
-        <div class="sec-head"><h3>The first three weeks</h3><p class="hint">So nothing about the early numbers comes as a surprise</p></div>
-        <div class="grid g4">
-          <div class="card tint-blush"><p class="eyebrow">Mon 14 Sep</p><h4>Walkthrough &amp; QA</h4><p style="font-size:12px;line-height:1.65;color:#7A3A4A">We walk you through the dashboard, campaign strategy, creative and reporting, and answer final launch questions. Pre-launch QA confirms product availability, access and purchase tracking.</p></div>
-          <div class="card tint-cloud"><p class="eyebrow">15&#8211;17 Sep</p><h4>Meta review</h4><p style="font-size:12px;line-height:1.65;color:#3E5A85">Ads enter Meta&#8217;s review while we monitor approvals and delivery. Expect early spend and performance to be uneven &#8212; that&#8217;s normal for the first days.</p></div>
-          <div class="card tint-honey"><p class="eyebrow">18&#8211;24 Sep</p><h4>Learning phase</h4><p style="font-size:12px;line-height:1.65;color:#7A5E1E">Campaigns gather data with minimal intervention while we monitor spend, clicks, add-to-cart and purchases and establish a baseline.</p></div>
-          <div class="card tint-sugar"><p class="eyebrow">25 Sep &#8211; 5 Oct</p><h4>First optimization</h4><p style="font-size:12px;line-height:1.65;color:#6E5236">The first meaningful performance read. We identify winning creative and audiences, cut weak performers and shift budget toward stronger ads.</p></div>
-        </div>
       </div>
     </section>
 
@@ -669,7 +660,7 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
             <p class="eyebrow" style="color:rgba(246,239,234,.5)">Why the first 90 days are a test</p>
             <h4 style="font-family:var(--display);font-size:30px;font-weight:400;line-height:1.15;margin-top:8px">Learn who buys first, then scale what works.</h4>
             <p>The first 90 days are for finding out who buys Pink Rabbit and which ad makes them buy. Meta learns from a steady stream of purchases, and every change to a running ad restarts that learning. So we run fewer things for longer, and change one thing at a time. That way each result tells us something we can build on, rather than leaving us to guess which of several changes made the difference.</p>
-            <p>It is already paying off. In September two campaigns split the budget and a sale cost $103.38. From 30 September one ad, left alone, brought 22 sales at $55.82 each, and in November the carousel brought them for $46.03.</p>
+            <p>What a sale has cost so far: in September two campaigns split the budget and a sale cost $103.38. From 30 September one ad, left alone, brought 22 sales at $55.82 each, and in November the carousel brought them for $46.03. December is averaging about $94.</p>
           </div>
           <div class="aud-day">
             <div class="n num" id="audDay">50</div>
@@ -683,7 +674,7 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
       <div class="sec">
         <div class="sec-head"><h3>Who we target</h3><p class="hint">The audience settings in Ads Manager, and why they changed</p></div>
         <div class="tblwrap"><table class="aud-tbl">
-          <thead><tr><th></th><th>September &#183; Campaigns 01 + 02</th><th>Now &#183; Perfect Lash (Campaign 03)</th></tr></thead>
+          <thead><tr><th></th><th>September &#183; Campaigns 01 + 02</th><th>October + November &#183; Perfect Lash (Campaign 03)</th></tr></thead>
           <tbody>
             <tr><td>Location</td><td>United States</td><td>United States</td></tr>
             <tr><td>Who</td><td>Women interested in cosmetics, lash extensions, beauty, fashion and makeup</td><td>Women</td></tr>
@@ -721,6 +712,17 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
 
       <div class="sec">
         <div class="sec-head"><h3>What each ad is doing</h3><p class="hint">What it was built to test, what it showed, and what happens next</p></div>
+        <div class="card aud-ad">
+          <img src="creative/web/hol-ornaments.jpg?v=2" alt="Holiday Edit ornaments image" loading="lazy">
+          <div>
+            <h4>December &#183; the Holiday Edit and 3 for $60 <span class="pill live">Live</span></h4>
+            <dl>
+              <dt>Tested</dt><dd>Which holiday image people respond to, with any 3 lash styles for $60 alongside.</dd>
+              <dt>Showed</dt><dd>6 purchases from $565.71, 2 from each ad. Ornaments $62.16 a sale, 3 for $60 $106.77, Santa $113.94.</dd>
+              <dt>Learned</dt><dd>The ornaments did best, with the cheapest clicks too: $1.88, against $3.21 for Santa. Six sales are too few to call a winner.</dd>
+            </dl>
+          </div>
+        </div>
         <div class="card aud-ad">
           <img src="creative/web/bf-a-01.jpg?v=2" alt="Black Friday 15% off sitewide carousel" loading="lazy">
           <div>
@@ -845,6 +847,8 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
           <div class="road-row"><div class="when">20&#8211;30 Nov</div><div class="ph">Black Friday &#8594; Cyber Monday <span class="pill hold">Done</span></div><div class="what">15% off sitewide and any 3 lash styles for $60. One sale, a $60 order, from $486.24 across both offers.</div></div>
           <div class="road-row"><div class="when">7&#8211;27 Dec</div><div class="ph">The Holiday Edit <span class="pill live">Live</span></div><div class="what">One holiday image a week (Santa, the ornaments, the red bow), compared on link clicks, with any 3 lash styles for $60 alongside. Every ad leads on the artistry: handmade, wispy, with the dimension of lash extensions.</div></div>
           <div class="road-row ms"><div class="when">Week of 14 Dec</div><div class="ph"><i></i>90-day review</div><div class="what">Who bought, which creative sold, what each sale cost, and Meta and Shopify sales side by side.</div></div>
+          <div class="road-row"><div class="when">28&#8211;31 Dec</div><div class="ph">The full kit <span class="pill prep">Next</span></div><div class="what">The last ad of the year: everything you need for the lash extension look at home.</div></div>
+          <div class="road-row"><div class="when">Jan &#8211; Feb</div><div class="ph">Email + social <span class="pill prep">Planned</span></div><div class="what">Digital ads pause while we build traction through email marketing and social media.</div></div>
         </div>
         <p class="aud-small">Dates and steps are subject to change. Each one is planned around the results of the step before it, so if a test shows something new, the plan moves with it. Nothing new launches without agreeing it with you first.</p>
       </div>
@@ -1183,16 +1187,17 @@ const pct = d => ((toDate(d) - T0) / SPAN) * 100;
 
 /* ---------- routing: every section is a real page ---------- */
 const TITLES = {
-  dashboard:['Dashboard','The Holiday Edit \u00b7 7\u201331 December'],
-  campaigns:['Campaigns','Meta only \u00b7 Google on hold'],
-  audience :['Audience','Who we reach \u00b7 who buys \u00b7 what each ad is teaching us'],
-  timeline :['Timeline','September 2026 \u2013 February 2027'],
+  dashboard:['Digital Ad Campaigns','The Holiday Edit \u00b7 7\u201331 December'],
+  campaigns:['Digital Ad Campaigns','Meta only \u00b7 Google on hold'],
+  audience :['Digital Ad Campaigns','Who we reach \u00b7 who buys \u00b7 what each ad is teaching us'],
+  timeline :['Digital Ad Campaigns','September 2026 \u2013 February 2027'],
   notes    :['Notes','Goes to Brooke and Abby together']
 };
 const HASH  = {'__portal':'#','dashboard':'#dashboard','campaigns':'#campaigns','audience':'#audience','timeline':'#timeline','notes':'#notes'};
 const ROUTE = {'#dashboard':'dashboard','#campaigns':'campaigns','#audience':'audience','#timeline':'timeline','#notes':'notes'};
 const SITE = 'Pink Rabbit Client Portal';
 
+const ADS = ['dashboard','campaigns','audience','timeline'];   // the tabs inside Digital Ad Campaigns
 function apply(key){
   if(key === '__portal'){
     $('#appView').classList.remove('on'); $('#portalView').classList.add('on');
@@ -1200,7 +1205,9 @@ function apply(key){
   } else {
     $('#portalView').classList.remove('on'); $('#appView').classList.add('on');
     $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + key));
-    $$('.rail .nav').forEach(b => b.classList.toggle('on', b.dataset.go === key));
+    $$('.rail .nav').forEach(b => b.classList.toggle('on', b.dataset.go === (ADS.includes(key) ? 'dashboard' : key)));
+    $('#adTabs').hidden = !ADS.includes(key);
+    $$('#adTabs button').forEach(b => b.classList.toggle('on', b.dataset.go === key));
     $('#pgTitle').textContent = TITLES[key][0];
     $('#pgMeta').textContent  = TITLES[key][1];
     document.title = TITLES[key][0] + ' \u00b7 ' + SITE;
@@ -1625,20 +1632,11 @@ const tipAttr = o => ' data-k="' + (TIPS.push(o) - 1) + '"';
 /* ---------- performance ----------
    Latest pull from Ads Manager. Update these after each report. */
 const METRICS = {
-  window:'December so far (to 22 Dec) \u00b7 rows: Santa, the ornaments, 3 for $60',
+  window:'Cost per sale, December to the 22nd',
   tiles:[
-    ['Santa \u00b7 spent','$227.87','finished'],
-    ['Santa \u00b7 purchases','2','in total'],
-    ['Santa \u00b7 cost per purchase','$113.94','per sale'],
-    ['Santa \u00b7 reach','1,229','each seen 2.0 times'],
-    ['Ornaments \u00b7 spent','$124.31','finished'],
-    ['Ornaments \u00b7 purchases','2','in total'],
-    ['Ornaments \u00b7 cost per purchase','$62.16','lowest in December'],
-    ['Ornaments \u00b7 reach','1,071','each seen 2.0 times'],
-    ['3 for $60 \u00b7 spent','$213.53','since 7 Dec'],
-    ['3 for $60 \u00b7 purchases','2','so far'],
-    ['3 for $60 \u00b7 cost per purchase','$106.77','per sale'],
-    ['3 for $60 \u00b7 reach','1,531','each seen 2.1 times']
+    ['Ornaments','$62.16','2 sales \u00b7 $124.31 spent \u00b7 1,071 reached'],
+    ['3 for $60','$106.77','2 sales \u00b7 $213.53 spent \u00b7 1,531 reached'],
+    ['Santa','$113.94','2 sales \u00b7 $227.87 spent \u00b7 1,229 reached']
   ]
 };
 $('#metricTiles').innerHTML = METRICS.tiles.map(function(t){
@@ -1847,8 +1845,7 @@ renderNotes();
     $('#agesC03').innerHTML = bars(AGES_C03);
     $('#c03BuyersNote').textContent = 'Through ' + AGES_C03_THROUGH + '. Targeting is women 25\u201355, with Advantage+ free to reach outside it.';
   } else {
-    $('#agesC03').hidden = true;
-    $('#c03BuyersNote').textContent = 'The age breakdown for Perfect Lash\u2019s 19 purchases is being pulled from Ads Manager and lands here with the next update. It tells us whether 25\u201355 is the right range to carry into Black Friday.';
+    $('#agesC03').closest('.card').style.display = 'none';
   }
 })();
 
