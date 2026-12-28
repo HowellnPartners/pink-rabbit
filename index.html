@@ -507,6 +507,22 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
 .mc-dlg img{width:100%;border-radius:14px;margin-bottom:18px;display:block}
 @media(max-width:760px){.sg-months{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.rail .nav .mh{display:none}}
+.mc-draft.ok{color:var(--good);background:var(--good-bg)}
+.em-list{display:grid;gap:10px}
+.em-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 18px}
+.em-row:hover{border-color:var(--blush-deep)}
+.em-row time{font-size:12px;color:var(--ink-mute);text-align:center}
+.em-row time b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1;color:var(--rose-deep)}
+.em-row span>b{display:block;font-size:14px;font-weight:600}
+.em-row i{font-style:normal;font-size:12.5px;color:var(--ink-soft)}
+.em-dl{margin:18px 0 22px}
+.em-dl dt{font-size:12px;color:var(--ink-mute);margin-top:14px}
+.em-dl dd{font-size:14px;line-height:1.6}
+.em-ask{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:#F6EFEA;text-decoration:none;font-size:13px;font-weight:500}
+.portal-grid{grid-template-columns:repeat(5,1fr)}
+@media(min-width:1100px){.portal-grid{gap:16px}.pcard{padding:30px 20px 24px}}
+@media(max-width:900px){.portal-grid{grid-template-columns:repeat(2,1fr);max-width:460px}.portal-grid .pcard:last-child{grid-column:1/-1}.portal{padding:44px 20px}}
+@media(max-width:640px){.em-row{grid-template-columns:44px minmax(0,1fr);padding:14px}.em-row>.mc-draft{grid-column:2;justify-self:start}}
 button.mc-ev{width:100%;text-align:left}button.mc-ev:hover{filter:brightness(.95)}
 button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--blush-deep)}
 .mc-agenda{display:none}
@@ -566,6 +582,7 @@ button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--
 <symbol id="i-chat" viewBox="0 0 16 16"><path d="M14 9.5c0 1.1-.9 2-2 2H6l-4 3V4c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
 <symbol id="i-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 8.2l1.9 1.9 3.6-3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-users" viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.8 13.5c.4-2.4 2.1-3.8 4.2-3.8s3.8 1.4 4.2 3.8M10.6 3.4a2.3 2.3 0 0 1 0 4.4M12 9.9c1.2.5 2 1.7 2.2 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="i-mail" viewBox="0 0 16 16"><rect x="1.8" y="3" width="12.4" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 4.5L8 9l5.500-4.500" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-back" viewBox="0 0 16 16"><path d="M9.5 3.5L5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
@@ -586,6 +603,12 @@ button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--
       <span class="chip" style="background:#D9E2F0;color:#3E5A85"><svg width="16" height="16"><use href="#i-users"/></svg></span>
       <h3>Social Media</h3>
       <p>The plan for January and February.</p>
+      <span class="go">Open &rarr;</span>
+    </button>
+    <button class="pcard" data-go="email">
+      <span class="chip" style="background:#EADACA;color:#6E5236"><svg width="16" height="16"><use href="#i-mail"/></svg></span>
+      <h3>Email Marketing</h3>
+      <p>Monthly emails and automatic ones.</p>
       <span class="go">Open &rarr;</span>
     </button>
     <button class="pcard" data-go="calendar">
@@ -614,6 +637,7 @@ button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--
     <nav>
       <button class="nav on" data-go="dashboard"><svg class="ic"><use href="#i-target"/></svg><span>Digital Ad<span class="mh"> Campaign</span>s</span></button>
       <button class="nav" data-go="social"><svg class="ic"><use href="#i-users"/></svg><span>Social<span class="mh"> Media</span></span></button>
+      <button class="nav" data-go="email"><svg class="ic"><use href="#i-mail"/></svg><span>Email<span class="mh"> Marketing</span></span></button>
       <button class="nav" data-go="calendar"><svg class="ic"><use href="#i-cal"/></svg><span><span class="mh">Marketing </span>Calendar</span></button>
       <button class="nav" data-go="notes"><svg class="ic"><use href="#i-chat"/></svg>Notes</button>
       <div class="grp">&nbsp;</div>
@@ -957,6 +981,8 @@ button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--
     <!-- ========== NOTES ========== -->
     <section class="panel" id="p-social"><div id="sgrid"></div></section>
 
+    <section class="panel" id="p-email"><div id="emails"></div></section>
+
     <section class="panel" id="p-calendar"><div id="mcal"></div></section>
 
     <section class="panel" id="p-notes">
@@ -1266,14 +1292,16 @@ const CAL = [
 // Highlights only: two posts a week, not the whole Instagram grid.
 // n = image number (creative/social/jan-NN.jpg), shown when the post is opened.  v:true = video.
 const POSTS = [
-  {n:1, s:'2027-01-04', t:'Inside the Lash System', p:'Product Reintroduction', d:'The box open, with every length inside.'},
-  {n:4, s:'2027-01-08', t:'Lashes, up close', p:'Product Reintroduction', d:'The clusters and their texture.', v:true},
-  {n:6, s:'2027-01-11', t:'The finished look', p:'Product Education', d:'A close-up of the lashes on.'},
-  {n:9, s:'2027-01-15', t:'How to apply lashes', p:'Back to Basics', d:'The how-to video.', v:true},
-  {n:12, s:'2027-01-18', t:'In the Clouds', p:'Product Education', d:'Lash Style No. 01: weightless, wispy and effortless.'},
-  {n:14, s:'2027-01-22', t:'Lola', p:'Beauty on Your Terms', d:'The organic, wispy lash style.'},
-  {n:17, s:'2027-01-25', t:'One cluster', p:'Product Reintroduction', d:'A single cluster, up close.'},
-  {n:20, s:'2027-01-29', t:'Four friends, four looks', p:'Brand Personality & Lifestyle', d:'The group together.'}
+  {n:1,  s:'2027-01-04', t:'Inside the Lash System', p:'Product Reintroduction', d:'The box open, with every length inside.'},
+  {n:4,  s:'2027-01-06', t:'Lashes, up close', p:'Product Reintroduction', d:'The clusters and their texture.', v:true},
+  {n:3,  s:'2027-01-07', t:'Bonded, step 1', p:'Product Education', d:'What the Bonder is and how it holds.'},
+  {n:8,  s:'2027-01-09', t:'The Lash System', p:'Product Reintroduction', d:'A clean product shot.'},
+  {n:6,  s:'2027-01-11', t:'The finished look', p:'Product Education', d:'A close-up of the lashes on.'},
+  {n:9,  s:'2027-01-13', t:'How to apply lashes', p:'Back to Basics', d:'The how-to video.', v:true},
+  {n:12, s:'2027-01-14', t:'In the Clouds', p:'Product Education', d:'Lash Style No. 01: weightless, wispy and effortless.'},
+  {n:14, s:'2027-01-16', t:'Lola', p:'Beauty on Your Terms', d:'The organic, wispy lash style.'},
+  {n:17, s:'2027-01-20', t:'One cluster', p:'Product Reintroduction', d:'A single cluster, up close.'},
+  {n:20, s:'2027-01-27', t:'Four friends, four looks', p:'Brand Personality & Lifestyle', d:'The group together.'}
 ];
 const SOCIAL_MONTHS = [
   {m:'January', t:'Rediscover Pink Rabbit', d:'Reestablish the brand identity, educate the consumer, refresh the social presence and rebuild product awareness.'},
@@ -1288,41 +1316,35 @@ const PILLARS = [
   ['Visual Storytelling','Different ways of presenting imagery to create more interest throughout the feed.']
 ];
 
-// ---- THE FLOW ----
-// One theme a week (s = the Monday). The posts come from POSTS by date; m = the Wednesday email.
-// draft:true shows a "Draft" label; take it out once the week is approved.
-const DRIP = [
-  {s:'2027-01-04', t:'Meet Pink Rabbit again', draft:true, m:['Rediscover Pink Rabbit','What the Lash System is and what makes it different.']},
-  {s:'2027-01-11', t:'Back to Basics', draft:true, m:['Your first time, made easy','How to apply, with a link to the video.']},
-  {s:'2027-01-18', t:'Find your style', draft:true, m:['Find your lash style','In the Clouds, Lola and who each one suits.']},
-  {s:'2027-01-25', t:'Beauty on Your Terms', draft:true, m:['Your look, your way','Different faces, different lash styles.']}
+// ---- EMAIL MARKETING ----
+// The four monthly emails. They show on the Email page, in the calendar and in the flow.
+// st: 'In Development' | 'Awaiting Approval' | 'Approved' | 'Scheduled' | 'Sent'
+// posts = the image numbers of the post before and the post after.
+// Once sent, add  perf:['Open rate','Click rate',orders,'$revenue']  and the results appear.
+const MAILS = [
+  {s:'2027-01-05', t:'Meet Pink Rabbit Again', sub:'Let\u2019s Get Reacquainted', st:'In Development', posts:[1,4],
+    d:'Reintroduce the brand and the full lash routine.', tie:'Editorial flat lays and close-up lash textures.', cta:'Rediscover Pink Rabbit'},
+  {s:'2027-01-08', t:'Your Favorite Lash Routine', sub:'Good Lashes Start Here', st:'In Development', posts:[3,8],
+    d:'Break down the lash system, including Bonded and what each product does.', tie:'Product breakdown carousel and application content.', cta:'Explore the lash system'},
+  {s:'2027-01-12', t:'Back to Basics', sub:'Back to your beauty routine', st:'In Development', posts:[6,9],
+    d:'Lashes as part of getting ready every day.', tie:'Morning rituals, beauty essentials and getting-ready moments.', cta:'Find your everyday lashes'},
+  {s:'2027-01-15', t:'Find Your Finish', sub:'A Little More You', st:'In Development', posts:[12,14],
+    d:'Spotlight In the Clouds, and how lengths and styles create different finishes.', tie:'Close-up lash photography and a style comparison carousel.', cta:'Explore lash styles'}
 ];
-// Emails that send by themselves when somebody does something. Draft until Paula's current ones are reviewed.
+// Automatic emails: always on once activated, sent because of something the customer does.
 const AUTO = [
-  {t:'Left something in the cart', n:'Stops as soon as they order', steps:[
-    ['1 hour later','Still thinking about these?','What they left behind, with a link back to the cart.'],
-    ['1 day later','Why people love them','Handmade, wispy and light.'],
-    ['3 days later','One last reminder','A short, friendly last note.']]},
-  {t:'Placed an order', n:'From thank you to review', steps:[
-    ['Right away','Thank you for your order','The order details and what happens next.'],
-    ['When it arrives','How to apply your lashes','The steps and the video.'],
-    ['2 weeks later','How are you liking them?','Ask for a review or a photo.']]},
-  {t:'Joined the email list', n:'Stops as soon as they order', steps:[
-    ['Right away','Welcome to Pink Rabbit','Who we are and what makes the lashes different.'],
-    ['2 days later','Find your lash style','A short guide to each style.'],
-    ['5 days later','Easier than you think','How to apply, with the video.']]}
+  {t:'Browse Abandonment', q:'You caught our eye, too.', when:'Looks at a product', then:'Leaves without adding it to the cart', wait:'4 hours later',
+    sub:'Something caught your eye?', st:'In Development', obj:'Reintroduce the product and encourage them to keep exploring.',
+    copy:['Good lashes have a way of staying on your mind. Take another look at what caught your eye and discover what makes Pink Rabbit a little different.']},
+  {t:'Abandoned Cart', q:'Good things are worth coming back for.', when:'Adds something to the cart', then:'Leaves before starting checkout', wait:'2\u20134 hours later',
+    sub:'A little something you left behind.', st:'In Development', obj:'Remove hesitation and remind them why they were interested.',
+    copy:['Your next lash look is still waiting for you. From everyday essentials to something a little more elevated, make your beauty routine entirely your own.']},
+  {t:'Abandoned Checkout', q:'You\u2019re almost there.', when:'Starts checkout', then:'Leaves without finishing the order', wait:'1 hour later',
+    sub:'One step closer to good lashes.', st:'In Development', obj:'Reassure them and make it easy to finish.',
+    copy:['Your Pink Rabbit routine is almost yours. Pick up where you left off and discover beauty on your own terms.','Have a question? We\u2019re always here to help.']}
 ];
-(function(){
-  const plus = (d,n) => { const v = new Date(d + 'T12:00:00'); v.setDate(v.getDate() + n);
-    return v.getFullYear() + '-' + String(v.getMonth()+1).padStart(2,'0') + '-' + String(v.getDate()).padStart(2,'0'); };
-  DRIP.forEach(function(w){
-    const wed = plus(w.s, 2), end = plus(w.s, 6);
-    const mine = POSTS.filter(q => q.s >= w.s && q.s <= end);
-    mine.forEach(q => { q.k = 'social'; q.w = w.t; q.draft = w.draft; CAL.push(q); });
-    w.mail = {k:'email', s:wed, t:w.m[0], d:w.m[1], w:w.t, draft:w.draft}; CAL.push(w.mail);
-    w.steps = mine.filter(q => q.s < wed).concat(w.mail, mine.filter(q => q.s > wed));
-  });
-})();
+POSTS.forEach(function(q){ q.k = 'social'; q.draft = true; CAL.push(q); });
+MAILS.forEach(function(q){ q.k = 'email'; CAL.push(q); });
 const CAL_FOCUS = {
   '2026-12':'Holiday ads, then one last carousel for the New Year.',
   '2027-01':'Rediscover Pink Rabbit. Digital ads are paused while email and social lead.',
@@ -1347,11 +1369,12 @@ const TITLES = {
   audience :['Digital Ad Campaigns','Who we reach \u00b7 who buys \u00b7 what each ad is teaching us'],
   timeline :['Digital Ad Campaigns','September 2026 \u2013 February 2027'],
   social   :['Social Media','January and February 2027'],
+  email    :['Email Marketing','Monthly emails \u00b7 automatic emails'],
   calendar :['Marketing Calendar','Ads, email and social in one place'],
   notes    :['Notes','Goes to Brooke and Abby together']
 };
-const HASH  = {'__portal':'#','dashboard':'#dashboard','campaigns':'#campaigns','audience':'#audience','timeline':'#timeline','social':'#social','calendar':'#calendar','notes':'#notes'};
-const ROUTE = {'#dashboard':'dashboard','#campaigns':'campaigns','#audience':'audience','#timeline':'timeline','#social':'social','#calendar':'calendar','#notes':'notes'};
+const HASH  = {'__portal':'#','dashboard':'#dashboard','campaigns':'#campaigns','audience':'#audience','timeline':'#timeline','social':'#social','email':'#email','calendar':'#calendar','notes':'#notes'};
+const ROUTE = {'#dashboard':'dashboard','#campaigns':'campaigns','#audience':'audience','#timeline':'timeline','#social':'social','#email':'email','#calendar':'calendar','#notes':'notes'};
 const SITE = 'Pink Rabbit Client Portal';
 
 const ADS = ['dashboard','campaigns','audience','timeline'];   // the tabs inside Digital Ad Campaigns
@@ -1364,7 +1387,7 @@ function apply(key){
     $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + key));
     $$('.rail .nav').forEach(b => b.classList.toggle('on', b.dataset.go === (ADS.includes(key) ? 'dashboard' : key)));
     $('#adTabs').hidden = !ADS.includes(key);
-    $('#statusPill').style.display = key === 'calendar' || key === 'social' ? 'none' : '';
+    $('#statusPill').style.display = ['calendar','social','email'].includes(key) ? 'none' : '';
     $$('#adTabs button').forEach(b => b.classList.toggle('on', b.dataset.go === key));
     $('#pgTitle').textContent = TITLES[key][0];
     $('#pgMeta').textContent  = TITLES[key][1];
@@ -1970,24 +1993,41 @@ renderNotes();
     (c.d ? '<p>' + esc(c.d) + '</p>' : '') + '</div><span class="mc-tag mc-' + c.k + '">' + KIND[c.k] + '</span></button>';
   const tabs = () => '<div class="seg mc-tabs"><button type="button" data-view="cal" class="' + (view === 'cal' ? 'on' : '') + '" aria-pressed="' + (view === 'cal') +
     '">Calendar</button><button type="button" data-view="flow" class="' + (view === 'flow' ? 'on' : '') + '" aria-pressed="' + (view === 'flow') + '">The flow</button></div>';
+  const X = '\u00d7';
   const wk = k => fmt(k, {weekday:'short', day:'numeric', month:'short'});
   const pic = c => c.n ? 'creative/social/jan-' + String(c.n).padStart(2,'0') + '.jpg' : '';
   function flow(){
-    const anyDraft = DRIP.some(w => w.draft);
     root.innerHTML = tabs() +
-      '<div class="mc-h"><h3>Week by week</h3>' + (anyDraft ? '<span class="mc-draft">Draft</span>' : '') +
-        '<p>One theme a week. A post introduces it, an email tells the story, and a second post brings people back. These are the highlights; more posts go up in between.</p></div>' +
-      DRIP.map(w => '<div class="mc-week"><div><time>Week of ' + fmt(w.s) + '</time><h4>' + esc(w.t) + '</h4></div><div class="mc-steps">' +
-        w.steps.map(c => '<div><button type="button" class="mc-step mc-' + c.k + '" data-open="' + id(c) + '"><small>' + wk(c.s) + ' \u00b7 ' +
-          (c.k === 'email' ? 'Email' : c.v ? 'Video' : 'Post') + '</small><b>' + esc(c.t) + '</b></button></div>').join('') + '</div></div>').join('') +
-      '<div class="mc-h"><h3>Automatic emails</h3><span class="mc-draft">Draft</span><p>These send by themselves, based on what each person does.</p></div>' +
-      AUTO.map(f => '<div class="mc-week"><div><h4>' + esc(f.t) + '</h4><small>' + esc(f.n) + '</small></div><div class="mc-steps">' +
-        f.steps.map(q => '<div><div class="mc-step mc-email"><small>' + esc(q[0]) + '</small><b>' + esc(q[1]) + '</b><br>' + esc(q[2]) + '</div></div>').join('') + '</div></div>').join('');
+      '<div class="mc-h"><h3>January: Rediscover Pink Rabbit</h3><span class="mc-draft">Draft</span>' +
+        '<p>Four emails. A post introduces each topic, the email goes deeper, and a second post follows it up. These are the highlights; more posts go up in between.</p></div>' +
+      MAILS.map(function(w){
+        const by = n => POSTS.find(q => q.n === n);
+        return '<div class="mc-week"><div><time>Email ' + (MAILS.indexOf(w) + 1) + '</time><h4>' + esc(w.t) + '</h4></div><div class="mc-steps">' +
+          [by(w.posts[0]), w, by(w.posts[1])].map(c => '<div><button type="button" class="mc-step mc-' + c.k + '" data-open="' + id(c) + '"><small>' + wk(c.s) + ' \u00b7 ' +
+            (c.k === 'email' ? 'Email' : c.v ? 'Video' : 'Post') + '</small><b>' + esc(c.sub || c.t) + '</b></button></div>').join('') + '</div></div>';
+      }).join('');
+  }
+  const stat = v => '<span class="mc-draft' + (v === 'Approved' || v === 'Scheduled' || v === 'Sent' ? ' ok' : '') + '">' + esc(v) + '</span>';
+  const line = (l,v) => v ? '<dt>' + l + '</dt><dd>' + v + '</dd>' : '';
+  const ask = t => '<a class="em-ask" href="mailto:' + EMAILS.join(',') + '?subject=' + encodeURIComponent('Pink Rabbit email feedback: ' + t) + '">Send feedback</a>';
+  function openMail(c){
+    show('<h3>' + esc(c.t) + '</h3>' + stat(c.st) + '<dl class="em-dl">' + line('Send date', fmt(c.s, {weekday:'long', day:'numeric', month:'long'})) + line('Subject line', esc(c.sub)) +
+      line('What it\u2019s about', esc(c.d)) + line('Button', esc(c.cta)) + line('On Instagram', esc(c.tie)) +
+      (c.perf ? line('Open rate', esc(c.perf[0])) + line('Click rate', esc(c.perf[1])) + line('Orders', esc(c.perf[2])) + line('Revenue', esc(c.perf[3])) : '') + '</dl>' + ask(c.t), 'email');
+  }
+  function openAuto(c){
+    show('<h3>' + esc(c.t) + '</h3>' + stat(c.st) + '<dl class="em-dl">' + line('Sends when someone', esc(c.when) + ', then ' + esc(c.then.charAt(0).toLowerCase() + c.then.slice(1)) + '.') + line('Timing', esc(c.wait)) +
+      line('Goal', esc(c.obj)) + line('Subject line', esc(c.sub)) + line('Email', c.copy.map(esc).join('<br><br>')) + '</dl>' + ask(c.t), 'email');
+  }
+  function show(html, k){
+    dlg.innerHTML = '<header><span class="mc-tag mc-' + k + '">' + KIND[k] + '</span><button type="button" aria-label="Close">' + X + '</button></header>' + html;
+    dlg.showModal();
   }
   function open(c){
+    if(c.sub) return openMail(c);
     dlg.innerHTML = '<header><span class="mc-tag mc-' + c.k + '">' + KIND[c.k] + '</span><button type="button" aria-label="Close">\u00d7</button></header>' + (pic(c) ? '<img src="' + pic(c) + '" alt="' + esc(c.t) + '">' : '') + '<h3>' + esc(c.t) + '</h3><p>' +
       (c.s ? (c.e ? span(c) : fmt(c.s, {weekday:'long', day:'numeric', month:'long'})) : 'No date yet') + '</p>' + (c.d ? '<p>' + esc(c.d) + '</p>' : '') +
-      (c.w ? '<p>Theme of the week: ' + esc(c.w) + '</p>' : '') + (c.p ? '<p>Content pillar: ' + esc(c.p) + '</p>' : '') + (c.v ? '<p>This one is a video.</p>' : '') +
+      (c.p ? '<p>Content pillar: ' + esc(c.p) + '</p>' : '') + (c.v ? '<p>This one is a video.</p>' : '') +
       draft(c);
     dlg.showModal();
   }
@@ -2037,6 +2077,20 @@ renderNotes();
     const again = $(sel, root); if(again) again.focus({preventScroll:true});
   });
   draw();
+
+  const em = $('#emails');
+  em.innerHTML = '<div class="mc-focus"><b>January</b>Rediscover Pink Rabbit: reintroduce the brand, explain the products and get people ready for February.</div>' +
+    '<div class="mc-h"><h3>Monthly emails</h3><p>Four a month, matched to what we\u2019re posting. Tap one for details.</p></div><div class="em-list">' +
+    MAILS.map((c,i) => '<button type="button" class="em-row" data-mail="' + i + '"><time><b>' + fmt(c.s, {day:'numeric'}) + '</b>' + fmt(c.s, {month:'short'}) + '</time><span><b>' + esc(c.t) + '</b><i>' + esc(c.d) +
+      '</i></span>' + stat(c.st) + '</button>').join('') + '</div>' +
+    '<div class="mc-h"><h3>Automatic emails</h3><p>Always on once they\u2019re set up. Each one sends because of something a customer does.</p></div>' +
+    AUTO.map((c,i) => '<div class="mc-week"><div><h4>' + esc(c.t) + '</h4><small>' + stat(c.st) + '</small></div><div class="mc-steps">' +
+      '<div><div class="mc-step mc-ads"><small>Customer</small><b>' + esc(c.when) + '</b></div></div><div><div class="mc-step mc-ads"><small>Then</small><b>' + esc(c.then) + '</b></div></div>' +
+      '<div><button type="button" class="mc-step mc-email" data-auto="' + i + '"><small>' + esc(c.wait) + ' \u00b7 Email</small><b>' + esc(c.sub) + '</b></button></div></div></div>').join('');
+  em.addEventListener('click', function(e){
+    const b = e.target.closest('[data-mail],[data-auto]'); if(!b) return;
+    if(b.dataset.mail) openMail(MAILS[+b.dataset.mail]); else openAuto(AUTO[+b.dataset.auto]);
+  });
 
   const sg = $('#sgrid');
   sg.innerHTML = '<div class="sg-months">' +
