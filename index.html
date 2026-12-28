@@ -461,6 +461,95 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
   .pcard .chip{grid-row:1 / span 2}
   .pcard p{margin:0;max-width:none}
 }
+
+/* ====== MARKETING CALENDAR ====== */
+.mc-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin-bottom:16px}
+.mc-month{display:flex;align-items:center;gap:4px}
+.mc-month b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;min-width:196px;text-align:center}
+.mc-month button{width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}
+.mc-month button:hover{background:var(--blush)}
+.mc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mc-chip{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:12px;white-space:nowrap}
+.mc-chip i{width:12px;height:12px;border-radius:4px;flex:none}
+.mc-chip[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.mc-focus{background:var(--ink);color:#F6EFEA;border-radius:var(--r-md);padding:16px 20px;margin-bottom:16px;font-size:13px}
+.mc-focus b{font-weight:600;color:var(--blush-deep);margin-right:8px}
+.mc-ads{background:#F2C3CE;color:#5E1A2D}.mc-email{background:#1A1512;color:#FFF4F6}.mc-social{background:#D9E2F0;color:#23395C}
+.mc-offer{background:#F6E6B4;color:#574208}.mc-date{background:#CFE6DA;color:#1D4A36}
+.mc-cal{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.mc-wk,.mc-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mc-wk span{padding:13px 10px 9px;font-size:11px;font-weight:600;color:var(--ink-mute)}
+.mc-day{min-height:104px;padding:7px;border-top:1px solid var(--line-soft);border-left:1px solid var(--line-soft);display:flex;flex-direction:column;gap:4px;min-width:0}
+.mc-day:nth-child(7n+1){border-left:0}
+.mc-day.out{background:var(--cream)}.mc-day.out .mc-n{opacity:.45}
+.mc-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+.mc-day.today .mc-n{background:var(--rose-deep);color:#fff;font-weight:600}
+.mc-ev{display:block;padding:4px 8px;border-radius:7px;font-size:11px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-pick{display:none}
+.mc-list{margin-top:26px;display:grid;gap:10px}
+.mc-list h3{font-size:13px;font-weight:600;margin-bottom:2px}
+.mc-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 18px}
+.mc-row time{font-size:12px;color:var(--ink-mute)}
+.mc-row b{display:block;font-size:13px;font-weight:600}
+.mc-row p{font-size:12px;color:var(--ink-soft);line-height:1.55}
+.mc-tag{font-size:11px;padding:3px 10px;border-radius:6px;white-space:nowrap}
+.mc-none{font-size:12.5px;color:var(--ink-mute);padding:4px 2px}
+.mc-tabs{margin-bottom:18px}
+.sg-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sg-month{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px}
+.sg-month.now{background:var(--ink);color:#F6EFEA;border-color:var(--ink)}
+.sg-month small{font-size:12px;opacity:.75}
+.sg-month h3{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;margin:2px 0 8px}
+.sg-month p{font-size:13px;line-height:1.6}
+.sg-pill{padding:14px 0;border-top:1px solid var(--line)}
+.sg-pill b{font-size:13px;font-weight:600;display:block}
+.sg-pill p{font-size:12.5px;color:var(--ink-soft)}
+.mc-dlg img{width:100%;border-radius:14px;margin-bottom:18px;display:block}
+@media(max-width:760px){.sg-months{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.rail .nav .mh{display:none}}
+button.mc-ev{width:100%;text-align:left}button.mc-ev:hover{filter:brightness(.95)}
+button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--blush-deep)}
+.mc-agenda{display:none}
+.mc-draft{font-size:11px;font-weight:500;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:3px 9px;white-space:nowrap}
+.mc-week{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin-bottom:12px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:center}
+.mc-week time,.mc-week small{font-size:12px;color:var(--ink-mute);display:block}
+.mc-week h4{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15;margin-top:2px;text-wrap:balance}
+.mc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.mc-step{position:relative;border-radius:14px;padding:13px 15px;text-align:left;font-size:12.5px;line-height:1.4;width:100%;height:100%}
+.mc-week .mc-step small{display:block;font-size:11px;margin-bottom:3px;color:inherit;opacity:.85}
+.mc-step b{font-weight:600}
+.mc-steps>*{position:relative}
+.mc-steps>*+*::before{content:'';position:absolute;left:-22px;top:50%;width:14px;height:1.5px;background:var(--rose)}
+.mc-steps>*+*::after{content:'';position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-2.75px;border:solid var(--rose);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.mc-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 12px}.mc-h h3{font-size:14px;font-weight:600}
+.mc-h p{font-size:12.5px;color:var(--ink-mute);flex-basis:100%}
+.mc-h:first-child{margin-top:0}
+.mc-dlg{border:0;margin:0 0 0 auto;padding:28px;width:min(440px,100vw);max-width:none;height:100dvh;max-height:none;background:var(--paper);color:var(--ink)}
+.mc-dlg::backdrop{background:rgba(26,21,18,.4)}
+.mc-dlg header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.mc-dlg header button{width:44px;height:44px;border-radius:50%;font-size:22px;background:var(--cream)}
+.mc-dlg h3{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.12;margin-bottom:10px;text-wrap:balance}
+.mc-dlg p{font-size:13.5px;color:var(--ink-soft);margin-bottom:12px}
+@media(max-width:900px){.mc-week{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:640px){
+  .mc-agenda{display:block}
+  .mc-steps{grid-template-columns:minmax(0,1fr);gap:22px}
+  .mc-steps>*+*::before{left:50%;top:-18px;width:1.5px;height:12px}
+  .mc-steps>*+*::after{left:50%;top:-12px;margin:0 0 0 -2.25px;transform:rotate(135deg)}
+  .mc-top{justify-content:center}
+  .mc-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .mc-chip{flex:none}
+  .mc-cal{padding:6px}
+  .mc-wk span{text-align:center;padding:8px 0 4px}
+  .mc-day{min-height:0;padding:0;border:0}
+  .mc-day.out{background:none}
+  .mc-day>.mc-n,.mc-day>.mc-ev{display:none}
+  .mc-pick{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;min-height:60px;padding:4px 2px;border-radius:10px}
+  .mc-pick[aria-pressed=true]{background:var(--cream);box-shadow:inset 0 0 0 1.5px var(--rose)}
+  .mc-pick i{width:calc(100% - 8px);height:5px;border-radius:3px;flex:none}
+  .mc-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .mc-row time{grid-column:1/-1}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -493,18 +582,18 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
       <p>Results, campaigns, audience and timeline.</p>
       <span class="go">Open &rarr;</span>
     </button>
-    <div class="pcard soon">
+    <button class="pcard" data-go="social">
       <span class="chip" style="background:#D9E2F0;color:#3E5A85"><svg width="16" height="16"><use href="#i-users"/></svg></span>
       <h3>Social Media</h3>
-      <p>Our focus for January and February.</p>
-      <span class="go">Coming soon</span>
-    </div>
-    <div class="pcard soon">
+      <p>The plan for January and February.</p>
+      <span class="go">Open &rarr;</span>
+    </button>
+    <button class="pcard" data-go="calendar">
       <span class="chip" style="background:#F6E6B4;color:#8A6D1E"><svg width="16" height="16"><use href="#i-cal"/></svg></span>
       <h3>Marketing Calendar</h3>
-      <p>Email and social, all in one place.</p>
-      <span class="go">Coming soon</span>
-    </div>
+      <p>Ads, email and social, month by month.</p>
+      <span class="go">Open &rarr;</span>
+    </button>
     <button class="pcard" data-go="notes">
       <span class="chip" style="background:#1A1512;color:#F6EFEA"><svg width="16" height="16"><use href="#i-chat"/></svg></span>
       <h3>Notes</h3>
@@ -523,7 +612,9 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
       <span>Client Portal</span>
     </div>
     <nav>
-      <button class="nav on" data-go="dashboard"><svg class="ic"><use href="#i-target"/></svg>Digital Ad Campaigns</button>
+      <button class="nav on" data-go="dashboard"><svg class="ic"><use href="#i-target"/></svg><span>Digital Ad<span class="mh"> Campaign</span>s</span></button>
+      <button class="nav" data-go="social"><svg class="ic"><use href="#i-users"/></svg><span>Social<span class="mh"> Media</span></span></button>
+      <button class="nav" data-go="calendar"><svg class="ic"><use href="#i-cal"/></svg><span><span class="mh">Marketing </span>Calendar</span></button>
       <button class="nav" data-go="notes"><svg class="ic"><use href="#i-chat"/></svg>Notes</button>
       <div class="grp">&nbsp;</div>
       <button class="nav" data-go="__portal"><svg class="ic"><use href="#i-back"/></svg>Home</button>
@@ -588,7 +679,7 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
           <div class="card tint-blush"><p class="eyebrow">Focus</p><h4>Email marketing</h4><p style="font-size:12px;line-height:1.65;color:#7A3A4A">Reaching the people who already know Pink Rabbit.</p></div>
           <div class="card tint-cloud"><p class="eyebrow">Focus</p><h4>Social media</h4><p style="font-size:12px;line-height:1.65;color:#3E5A85">Building traction first, then boosting some of the posts.</p></div>
         </div>
-        <p class="aud-small">This hub will also become the home for social media and the marketing calendar.</p>
+        <p class="aud-small">Follow the plan in the marketing calendar. The social media page has the plan behind the posts.</p>
       </div>
 
       <div class="sec">
@@ -864,6 +955,10 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
     </section>
 
     <!-- ========== NOTES ========== -->
+    <section class="panel" id="p-social"><div id="sgrid"></div></section>
+
+    <section class="panel" id="p-calendar"><div id="mcal"></div></section>
+
     <section class="panel" id="p-notes">
       <div class="sec">
         <div class="sec-head"><h3>Updates from Brooke &amp; Abby</h3><p class="hint" id="logHint"></p></div>
@@ -1151,6 +1246,89 @@ const SPEND_SEP = [['18\u201324',1.94+1.18],['25\u201334',26.13+11.35],['35\u201
 const AGES_C03 = [];
 const AGES_C03_THROUGH = '';
 
+// ---- MARKETING CALENDAR ----
+// k: ads | email | social | offer | date.  s = first day, e = last day (leave e out for one day).
+// Leave s out and the item sits under "Still to schedule" until it has a date.
+const CAL = [
+  {k:'ads',   t:'Video ad', s:'2026-11-04', e:'2026-11-17'},
+  {k:'ads',   t:'Every version of you carousel', s:'2026-11-10', e:'2026-11-17'},
+  {k:'offer', t:'Black Friday: 15% off sitewide', s:'2026-11-20', e:'2026-11-30', d:'Any 3 lash styles for $60 alongside.'},
+  {k:'ads',   t:'3 lash styles for $60', s:'2026-12-07', e:'2026-12-20'},
+  {k:'ads',   t:'Santa', s:'2026-12-08', e:'2026-12-18'},
+  {k:'ads',   t:'Ornaments', s:'2026-12-15', e:'2026-12-19'},
+  {k:'date',  t:'Order by today for Christmas delivery', s:'2026-12-21'},
+  {k:'ads',   t:'New Year carousel', s:'2026-12-27', e:'2027-01-01', d:'Lashes for every version of you, the last ad before the pause.'},
+  {k:'date',  t:'Digital ads pause', s:'2027-01-02', d:'Through January and February.'},
+  {k:'social',t:'January shoot', d:'Waiting on dates from Pink Rabbit.'},
+  {k:'social',t:'Boosted posts', d:'Later on, once the social posts are running.'}
+];
+// ---- SOCIAL MEDIA ----
+// Highlights only: two posts a week, not the whole Instagram grid.
+// n = image number (creative/social/jan-NN.jpg), shown when the post is opened.  v:true = video.
+const POSTS = [
+  {n:1, s:'2027-01-04', t:'Inside the Lash System', p:'Product Reintroduction', d:'The box open, with every length inside.'},
+  {n:4, s:'2027-01-08', t:'Lashes, up close', p:'Product Reintroduction', d:'The clusters and their texture.', v:true},
+  {n:6, s:'2027-01-11', t:'The finished look', p:'Product Education', d:'A close-up of the lashes on.'},
+  {n:9, s:'2027-01-15', t:'How to apply lashes', p:'Back to Basics', d:'The how-to video.', v:true},
+  {n:12, s:'2027-01-18', t:'In the Clouds', p:'Product Education', d:'Lash Style No. 01: weightless, wispy and effortless.'},
+  {n:14, s:'2027-01-22', t:'Lola', p:'Beauty on Your Terms', d:'The organic, wispy lash style.'},
+  {n:17, s:'2027-01-25', t:'One cluster', p:'Product Reintroduction', d:'A single cluster, up close.'},
+  {n:20, s:'2027-01-29', t:'Four friends, four looks', p:'Brand Personality & Lifestyle', d:'The group together.'}
+];
+const SOCIAL_MONTHS = [
+  {m:'January', t:'Rediscover Pink Rabbit', d:'Reestablish the brand identity, educate the consumer, refresh the social presence and rebuild product awareness.'},
+  {m:'February', t:'Experience Pink Rabbit', d:'Introduce the full campaign, hero storytelling video, campaign photography and supporting educational content. Create an emotional connection with the brand rather than simply selling lashes.'}
+];
+const PILLARS = [
+  ['Product Reintroduction','Clean, intentional product imagery that brings the focus back to what Pink Rabbit offers.'],
+  ['Product Education','Giving our audience a better understanding of what they\u2019re purchasing.'],
+  ['Back to Basics','The post-holiday reset, and getting back into our everyday beauty routines.'],
+  ['Beauty on Your Terms','Beauty is personal, and Pink Rabbit gives you the freedom to create your own look.'],
+  ['Brand Personality & Lifestyle','Bringing more life into the grid so it doesn\u2019t feel like a product catalog.'],
+  ['Visual Storytelling','Different ways of presenting imagery to create more interest throughout the feed.']
+];
+
+// ---- THE FLOW ----
+// One theme a week (s = the Monday). The posts come from POSTS by date; m = the Wednesday email.
+// draft:true shows a "Draft" label; take it out once the week is approved.
+const DRIP = [
+  {s:'2027-01-04', t:'Meet Pink Rabbit again', draft:true, m:['Rediscover Pink Rabbit','What the Lash System is and what makes it different.']},
+  {s:'2027-01-11', t:'Back to Basics', draft:true, m:['Your first time, made easy','How to apply, with a link to the video.']},
+  {s:'2027-01-18', t:'Find your style', draft:true, m:['Find your lash style','In the Clouds, Lola and who each one suits.']},
+  {s:'2027-01-25', t:'Beauty on Your Terms', draft:true, m:['Your look, your way','Different faces, different lash styles.']}
+];
+// Emails that send by themselves when somebody does something. Draft until Paula's current ones are reviewed.
+const AUTO = [
+  {t:'Left something in the cart', n:'Stops as soon as they order', steps:[
+    ['1 hour later','Still thinking about these?','What they left behind, with a link back to the cart.'],
+    ['1 day later','Why people love them','Handmade, wispy and light.'],
+    ['3 days later','One last reminder','A short, friendly last note.']]},
+  {t:'Placed an order', n:'From thank you to review', steps:[
+    ['Right away','Thank you for your order','The order details and what happens next.'],
+    ['When it arrives','How to apply your lashes','The steps and the video.'],
+    ['2 weeks later','How are you liking them?','Ask for a review or a photo.']]},
+  {t:'Joined the email list', n:'Stops as soon as they order', steps:[
+    ['Right away','Welcome to Pink Rabbit','Who we are and what makes the lashes different.'],
+    ['2 days later','Find your lash style','A short guide to each style.'],
+    ['5 days later','Easier than you think','How to apply, with the video.']]}
+];
+(function(){
+  const plus = (d,n) => { const v = new Date(d + 'T12:00:00'); v.setDate(v.getDate() + n);
+    return v.getFullYear() + '-' + String(v.getMonth()+1).padStart(2,'0') + '-' + String(v.getDate()).padStart(2,'0'); };
+  DRIP.forEach(function(w){
+    const wed = plus(w.s, 2), end = plus(w.s, 6);
+    const mine = POSTS.filter(q => q.s >= w.s && q.s <= end);
+    mine.forEach(q => { q.k = 'social'; q.w = w.t; q.draft = w.draft; CAL.push(q); });
+    w.mail = {k:'email', s:wed, t:w.m[0], d:w.m[1], w:w.t, draft:w.draft}; CAL.push(w.mail);
+    w.steps = mine.filter(q => q.s < wed).concat(w.mail, mine.filter(q => q.s > wed));
+  });
+})();
+const CAL_FOCUS = {
+  '2026-12':'Holiday ads, then one last carousel for the New Year.',
+  '2027-01':'Rediscover Pink Rabbit. Digital ads are paused while email and social lead.',
+  '2027-02':'Experience Pink Rabbit. The full campaign, led by the storytelling video.'
+};
+
 const LAUNCH = new Date(2026, 8, 15);   // Meta go-live, Tue 15 Sep
 
 /* ========================== end of CONFIG ================================ */
@@ -1168,10 +1346,12 @@ const TITLES = {
   campaigns:['Digital Ad Campaigns','Meta only \u00b7 Google on hold'],
   audience :['Digital Ad Campaigns','Who we reach \u00b7 who buys \u00b7 what each ad is teaching us'],
   timeline :['Digital Ad Campaigns','September 2026 \u2013 February 2027'],
+  social   :['Social Media','January and February 2027'],
+  calendar :['Marketing Calendar','Ads, email and social in one place'],
   notes    :['Notes','Goes to Brooke and Abby together']
 };
-const HASH  = {'__portal':'#','dashboard':'#dashboard','campaigns':'#campaigns','audience':'#audience','timeline':'#timeline','notes':'#notes'};
-const ROUTE = {'#dashboard':'dashboard','#campaigns':'campaigns','#audience':'audience','#timeline':'timeline','#notes':'notes'};
+const HASH  = {'__portal':'#','dashboard':'#dashboard','campaigns':'#campaigns','audience':'#audience','timeline':'#timeline','social':'#social','calendar':'#calendar','notes':'#notes'};
+const ROUTE = {'#dashboard':'dashboard','#campaigns':'campaigns','#audience':'audience','#timeline':'timeline','#social':'social','#calendar':'calendar','#notes':'notes'};
 const SITE = 'Pink Rabbit Client Portal';
 
 const ADS = ['dashboard','campaigns','audience','timeline'];   // the tabs inside Digital Ad Campaigns
@@ -1184,6 +1364,7 @@ function apply(key){
     $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + key));
     $$('.rail .nav').forEach(b => b.classList.toggle('on', b.dataset.go === (ADS.includes(key) ? 'dashboard' : key)));
     $('#adTabs').hidden = !ADS.includes(key);
+    $('#statusPill').style.display = key === 'calendar' || key === 'social' ? 'none' : '';
     $$('#adTabs button').forEach(b => b.classList.toggle('on', b.dataset.go === key));
     $('#pgTitle').textContent = TITLES[key][0];
     $('#pgMeta').textContent  = TITLES[key][1];
@@ -1774,6 +1955,94 @@ $('#noteForm').addEventListener('submit', function(e){
   $('#nBody').value = '';
 });
 renderNotes();
+
+/* ---------- marketing calendar ---------- */
+(function(){
+  const KIND = {ads:'Digital ads', email:'Email', social:'Social media', offer:'Offers', date:'Key dates'};
+  const off = {}, root = $('#mcal');
+  const key = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const fmt = (k,o) => toDate(k).toLocaleDateString('en-GB', o || {day:'numeric', month:'short'});
+  const span = c => fmt(c.s) + (c.e ? ' \u2013 ' + fmt(c.e) : '');
+  let m = key(new Date()).slice(0,7), pick = '', view = 'cal';
+  const dlg = document.createElement('dialog'); dlg.className = 'mc-dlg'; dlg.setAttribute('aria-label','Details'); document.body.appendChild(dlg);
+  const id = c => CAL.indexOf(c), draft = c => c.draft ? '<span class="mc-draft">Draft</span>' : '';
+  const row = c => '<button type="button" class="mc-row" data-open="' + id(c) + '"><time>' + (c.s ? span(c) : 'No date yet') + '</time><div><b>' + esc(c.t) + '</b>' +
+    (c.d ? '<p>' + esc(c.d) + '</p>' : '') + '</div><span class="mc-tag mc-' + c.k + '">' + KIND[c.k] + '</span></button>';
+  const tabs = () => '<div class="seg mc-tabs"><button type="button" data-view="cal" class="' + (view === 'cal' ? 'on' : '') + '" aria-pressed="' + (view === 'cal') +
+    '">Calendar</button><button type="button" data-view="flow" class="' + (view === 'flow' ? 'on' : '') + '" aria-pressed="' + (view === 'flow') + '">The flow</button></div>';
+  const wk = k => fmt(k, {weekday:'short', day:'numeric', month:'short'});
+  const pic = c => c.n ? 'creative/social/jan-' + String(c.n).padStart(2,'0') + '.jpg' : '';
+  function flow(){
+    const anyDraft = DRIP.some(w => w.draft);
+    root.innerHTML = tabs() +
+      '<div class="mc-h"><h3>Week by week</h3>' + (anyDraft ? '<span class="mc-draft">Draft</span>' : '') +
+        '<p>One theme a week. A post introduces it, an email tells the story, and a second post brings people back. These are the highlights; more posts go up in between.</p></div>' +
+      DRIP.map(w => '<div class="mc-week"><div><time>Week of ' + fmt(w.s) + '</time><h4>' + esc(w.t) + '</h4></div><div class="mc-steps">' +
+        w.steps.map(c => '<div><button type="button" class="mc-step mc-' + c.k + '" data-open="' + id(c) + '"><small>' + wk(c.s) + ' \u00b7 ' +
+          (c.k === 'email' ? 'Email' : c.v ? 'Video' : 'Post') + '</small><b>' + esc(c.t) + '</b></button></div>').join('') + '</div></div>').join('') +
+      '<div class="mc-h"><h3>Automatic emails</h3><span class="mc-draft">Draft</span><p>These send by themselves, based on what each person does.</p></div>' +
+      AUTO.map(f => '<div class="mc-week"><div><h4>' + esc(f.t) + '</h4><small>' + esc(f.n) + '</small></div><div class="mc-steps">' +
+        f.steps.map(q => '<div><div class="mc-step mc-email"><small>' + esc(q[0]) + '</small><b>' + esc(q[1]) + '</b><br>' + esc(q[2]) + '</div></div>').join('') + '</div></div>').join('');
+  }
+  function open(c){
+    dlg.innerHTML = '<header><span class="mc-tag mc-' + c.k + '">' + KIND[c.k] + '</span><button type="button" aria-label="Close">\u00d7</button></header>' + (pic(c) ? '<img src="' + pic(c) + '" alt="' + esc(c.t) + '">' : '') + '<h3>' + esc(c.t) + '</h3><p>' +
+      (c.s ? (c.e ? span(c) : fmt(c.s, {weekday:'long', day:'numeric', month:'long'})) : 'No date yet') + '</p>' + (c.d ? '<p>' + esc(c.d) + '</p>' : '') +
+      (c.w ? '<p>Theme of the week: ' + esc(c.w) + '</p>' : '') + (c.p ? '<p>Content pillar: ' + esc(c.p) + '</p>' : '') + (c.v ? '<p>This one is a video.</p>' : '') +
+      draft(c);
+    dlg.showModal();
+  }
+  dlg.addEventListener('click', e => { if(e.target === dlg ? e.clientX < dlg.getBoundingClientRect().left : e.target.closest('button')) dlg.close(); });
+  function draw(){
+    if(view === 'flow') return flow();
+    const first = toDate(m + '-01'), y = first.getFullYear(), mo = first.getMonth(), lead = first.getDay();
+    const total = new Date(y, mo+1, 0).getDate(), cells = Math.ceil((lead + total) / 7) * 7;
+    const last = key(new Date(y, mo+1, 0)), today = key(new Date()), name = first.toLocaleDateString('en-GB', {month:'long'});
+    const shown = CAL.filter(c => !off[c.k]);
+    const on = k => shown.filter(c => c.s && c.s <= k && k <= (c.e || c.s)).sort((a,b) => a.s < b.s ? -1 : a.s > b.s ? 1 : 0);
+    let days = '';
+    for(let i = 0; i < cells; i++){
+      const d = new Date(y, mo, 1 - lead + i), k = key(d), ev = on(k), out = d.getMonth() !== mo;
+      days += '<div class="mc-day' + (out ? ' out' : '') + (k === today ? ' today' : '') + '"><span class="mc-n">' + d.getDate() + '</span>' +
+        ev.map(c => '<button type="button" class="mc-ev mc-' + c.k + '" data-open="' + id(c) + '" title="' + esc(c.t) + '">' + esc(c.t) + '</button>').join('') +
+        '<button type="button" class="mc-pick" data-pick="' + k + '"' + (out ? ' disabled' : '') + ' aria-pressed="' + (pick === k) + '" aria-label="' +
+          fmt(k, {weekday:'long', day:'numeric', month:'long'}) + ', ' + (ev.length || 'nothing') + ' planned"><span class="mc-n">' + d.getDate() + '</span>' +
+          ev.map(c => '<i class="mc-' + c.k + '"></i>').join('') + '</button></div>';
+    }
+    const inMonth = shown.filter(c => c.s && c.s <= last && (c.e || c.s) >= m + '-01').sort((a,b) => a.s < b.s ? -1 : a.s > b.s ? 1 : 0);
+    const later = shown.filter(c => !c.s), dayEv = pick ? on(pick) : [];
+    root.innerHTML =
+      tabs() + '<div class="mc-top"><div class="mc-month"><button type="button" data-step="-1" aria-label="Previous month">\u2039</button><b aria-live="polite">' + name + ' ' + y +
+        '</b><button type="button" data-step="1" aria-label="Next month">\u203a</button></div>' +
+      '<div class="mc-chips" role="group" aria-label="Show or hide">' + Object.keys(KIND).map(k => '<button type="button" class="mc-chip" data-kind="' + k + '" aria-pressed="' + !off[k] +
+        '"><i class="mc-' + k + '"></i>' + KIND[k] + '</button>').join('') + '</div></div>' +
+      (CAL_FOCUS[m] ? '<p class="mc-focus"><b>' + name + '</b>' + esc(CAL_FOCUS[m]) + (inMonth.some(c => c.draft) ? ' The posts and emails below are a draft.' : '') + '</p>' : '') +
+      '<div class="mc-cal"><div class="mc-wk">' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => '<span>' + d + '</span>').join('') +
+        '</div><div class="mc-days">' + days + '</div></div>' +
+      '<div class="mc-agenda">' + (pick ? '<div class="mc-list"><h3>' + fmt(pick, {weekday:'long', day:'numeric', month:'long'}) + '</h3>' +
+        (dayEv.map(row).join('') || '<p class="mc-none">Nothing planned this day.</p>') + '</div>' : '') +
+      '<div class="mc-list"><h3>All of ' + name + '</h3>' + (inMonth.map(row).join('') || '<p class="mc-none">Nothing on the calendar yet.</p>') + '</div></div>' +
+      (later.length ? '<div class="mc-list"><h3>Still to schedule</h3>' + later.map(row).join('') + '</div>' : '');
+  }
+  root.addEventListener('click', function(e){
+    const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.open) return open(CAL[+b.dataset.open]);
+    if(b.dataset.view){ view = b.dataset.view; draw(); $('[data-view="' + view + '"]', root).focus({preventScroll:true}); return; }
+    const d = b.dataset, sel = d.step ? '[data-step="' + d.step + '"]' : d.kind ? '[data-kind="' + d.kind + '"]' : '[data-pick="' + d.pick + '"]';
+    const sc = $('.mc-chips', root).scrollLeft;
+    if(d.step){ const f = toDate(m + '-01'); m = key(new Date(f.getFullYear(), f.getMonth() + (+d.step), 1)).slice(0,7); pick = ''; }
+    else if(d.kind) off[d.kind] = !off[d.kind];
+    else if(d.pick) pick = pick === d.pick ? '' : d.pick;
+    draw();
+    $('.mc-chips', root).scrollLeft = sc;
+    const again = $(sel, root); if(again) again.focus({preventScroll:true});
+  });
+  draw();
+
+  const sg = $('#sgrid');
+  sg.innerHTML = '<div class="sg-months">' +
+    SOCIAL_MONTHS.map((q,i) => '<div class="sg-month' + (i ? '' : ' now') + '"><small>' + q.m + '</small><h3>' + esc(q.t) + '</h3><p>' + esc(q.d) + '</p></div>').join('') +
+    '</div><div class="mc-h"><h3>What we\u2019ll post</h3></div><div>' + PILLARS.map(q => '<div class="sg-pill"><b>' + esc(q[0]) + '</b><p>' + esc(q[1]) + '</p></div>').join('') + '</div>';
+})();
 
 /* ---------- audience ---------- */
 (function(){
