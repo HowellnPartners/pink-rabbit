@@ -509,7 +509,9 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
 @media(max-width:820px){.rail .nav .mh{display:none}}
 .mc-draft.ok{color:var(--good);background:var(--good-bg)}
 .em-list{display:grid;gap:10px}
-.em-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 18px}
+.em-row img{width:56px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
+.mc-step img{float:left;width:44px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;margin-right:12px}
+.em-row{display:grid;grid-template-columns:52px 56px minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 18px}
 .em-row:hover{border-color:var(--blush-deep)}
 .em-row time{font-size:12px;color:var(--ink-mute);text-align:center}
 .em-row time b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1;color:var(--rose-deep)}
@@ -522,7 +524,7 @@ td .style-nm{display:flex;align-items:center;gap:10px;font-weight:500}
 .portal-grid{grid-template-columns:repeat(5,1fr)}
 @media(min-width:1100px){.portal-grid{gap:16px}.pcard{padding:30px 20px 24px}}
 @media(max-width:900px){.portal-grid{grid-template-columns:repeat(2,1fr);max-width:460px}.portal-grid .pcard:last-child{grid-column:1/-1}.portal{padding:44px 20px}}
-@media(max-width:640px){.em-row{grid-template-columns:44px minmax(0,1fr);padding:14px}.em-row>.mc-draft{grid-column:2;justify-self:start}}
+@media(max-width:640px){.em-row{grid-template-columns:36px 56px minmax(0,1fr);gap:8px 12px;padding:14px}.em-row>.mc-draft{grid-column:3;justify-self:start}}
 button.mc-ev{width:100%;text-align:left}button.mc-ev:hover{filter:brightness(.95)}
 button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--blush-deep)}
 .mc-agenda{display:none}
@@ -1293,14 +1295,14 @@ const CAL = [
 // n = image number (creative/social/jan-NN.jpg), shown when the post is opened.  v:true = video.
 const POSTS = [
   {n:1,  s:'2027-01-04', t:'Inside the Lash System', p:'Product Reintroduction', d:'The box open, with every length inside.'},
-  {n:4,  s:'2027-01-06', t:'Lashes, up close', p:'Product Reintroduction', d:'The clusters and their texture.', v:true},
-  {n:3,  s:'2027-01-07', t:'Bonded, step 1', p:'Product Education', d:'What the Bonder is and how it holds.'},
-  {n:8,  s:'2027-01-09', t:'The Lash System', p:'Product Reintroduction', d:'A clean product shot.'},
-  {n:6,  s:'2027-01-11', t:'The finished look', p:'Product Education', d:'A close-up of the lashes on.'},
-  {n:9,  s:'2027-01-13', t:'How to apply lashes', p:'Back to Basics', d:'The how-to video.', v:true},
-  {n:12, s:'2027-01-14', t:'In the Clouds', p:'Product Education', d:'Lash Style No. 01: weightless, wispy and effortless.'},
-  {n:14, s:'2027-01-16', t:'Lola', p:'Beauty on Your Terms', d:'The organic, wispy lash style.'},
-  {n:17, s:'2027-01-20', t:'One cluster', p:'Product Reintroduction', d:'A single cluster, up close.'},
+  {n:5,  s:'2027-01-05', t:'The full lash routine', p:'Product Reintroduction', d:'A flat lay of the Lash System and tweezers.'},
+  {n:6,  s:'2027-01-06', t:'The finished look', p:'Product Education', d:'A close-up of the lashes on.'},
+  {n:8,  s:'2027-01-07', t:'The Lash System', p:'Product Reintroduction', d:'A clean product shot.'},
+  {n:9,  s:'2027-01-08', t:'How to apply lashes', p:'Product Education', d:'The how-to video.', v:true},
+  {n:12, s:'2027-01-11', t:'In the Clouds', p:'Product Education', d:'Lash Style No. 01: weightless, wispy and effortless.'},
+  {n:14, s:'2027-01-12', t:'Back to Basics', p:'Back to Basics', d:'Lola, the organic, wispy lash style.'},
+  {n:16, s:'2027-01-14', t:'Everyday essentials', p:'Back to Basics', d:'The Lash System with the things you carry every day.'},
+  {n:17, s:'2027-01-15', t:'One cluster', p:'Product Reintroduction', d:'A single cluster, up close.'},
   {n:20, s:'2027-01-27', t:'Four friends, four looks', p:'Brand Personality & Lifestyle', d:'The group together.'}
 ];
 const SOCIAL_MONTHS = [
@@ -1319,16 +1321,16 @@ const PILLARS = [
 // ---- EMAIL MARKETING ----
 // The four monthly emails. They show on the Email page, in the calendar and in the flow.
 // st: 'In Development' | 'Awaiting Approval' | 'Approved' | 'Scheduled' | 'Sent'
-// posts = the image numbers of the post before and the post after.
+// n = the Instagram post it is matched to (Brooke's Figma comments).  before = the post that leads into it.
 // Once sent, add  perf:['Open rate','Click rate',orders,'$revenue']  and the results appear.
 const MAILS = [
-  {s:'2027-01-05', t:'Meet Pink Rabbit Again', sub:'Let\u2019s Get Reacquainted', st:'In Development', posts:[1,4],
+  {s:'2027-01-05', t:'Meet Pink Rabbit Again', sub:'Let\u2019s Get Reacquainted', st:'In Development', before:1, n:5,
     d:'Reintroduce the brand and the full lash routine.', tie:'Editorial flat lays and close-up lash textures.', cta:'Rediscover Pink Rabbit'},
-  {s:'2027-01-08', t:'Your Favorite Lash Routine', sub:'Good Lashes Start Here', st:'In Development', posts:[3,8],
-    d:'Break down the lash system, including Bonded and what each product does.', tie:'Product breakdown carousel and application content.', cta:'Explore the lash system'},
-  {s:'2027-01-12', t:'Back to Basics', sub:'Back to your beauty routine', st:'In Development', posts:[6,9],
+  {s:'2027-01-08', t:'Your Favorite Lash Routine', sub:'Good Lashes Start Here', st:'In Development', before:8, n:9,
+    d:'Break down the lash system, including Bonded and what each product does. Includes the how-to-apply video.', tie:'Product breakdown carousel and application content.', cta:'Explore the lash system'},
+  {s:'2027-01-12', t:'Back to Basics', sub:'Back to your beauty routine', st:'In Development', before:12, n:14,
     d:'Lashes as part of getting ready every day.', tie:'Morning rituals, beauty essentials and getting-ready moments.', cta:'Find your everyday lashes'},
-  {s:'2027-01-15', t:'Find Your Finish', sub:'A Little More You', st:'In Development', posts:[12,14],
+  {s:'2027-01-15', t:'Find Your Finish', sub:'A Little More You', st:'In Development', before:16, n:17,
     d:'Spotlight In the Clouds, and how lengths and styles create different finishes.', tie:'Close-up lash photography and a style comparison carousel.', cta:'Explore lash styles'}
 ];
 // Automatic emails: always on once activated, sent because of something the customer does.
@@ -1995,15 +1997,15 @@ renderNotes();
     '">Calendar</button><button type="button" data-view="flow" class="' + (view === 'flow' ? 'on' : '') + '" aria-pressed="' + (view === 'flow') + '">The flow</button></div>';
   const X = '\u00d7';
   const wk = k => fmt(k, {weekday:'short', day:'numeric', month:'short'});
-  const pic = c => c.n ? 'creative/social/jan-' + String(c.n).padStart(2,'0') + '.jpg' : '';
+  const pic = c => c.n ? 'creative/social/jan-' + String(c.n).padStart(2,'0') + '.jpg?v=2' : '';
   function flow(){
     root.innerHTML = tabs() +
       '<div class="mc-h"><h3>January: Rediscover Pink Rabbit</h3><span class="mc-draft">Draft</span>' +
-        '<p>Four emails. A post introduces each topic, the email goes deeper, and a second post follows it up. These are the highlights; more posts go up in between.</p></div>' +
+        '<p>Four emails. A post leads in, then the email and its matching post go out the same day. These are the highlights; more posts go up in between.</p></div>' +
       MAILS.map(function(w){
         const by = n => POSTS.find(q => q.n === n);
         return '<div class="mc-week"><div><time>Email ' + (MAILS.indexOf(w) + 1) + '</time><h4>' + esc(w.t) + '</h4></div><div class="mc-steps">' +
-          [by(w.posts[0]), w, by(w.posts[1])].map(c => '<div><button type="button" class="mc-step mc-' + c.k + '" data-open="' + id(c) + '"><small>' + wk(c.s) + ' \u00b7 ' +
+          [by(w.before), w, by(w.n)].map(c => '<div><button type="button" class="mc-step mc-' + c.k + '" data-open="' + id(c) + '">' + (c.k === 'email' ? '' : '<img src="' + pic(c) + '" alt="">') + '<small>' + wk(c.s) + ' \u00b7 ' +
             (c.k === 'email' ? 'Email' : c.v ? 'Video' : 'Post') + '</small><b>' + esc(c.sub || c.t) + '</b></button></div>').join('') + '</div></div>';
       }).join('');
   }
@@ -2011,7 +2013,7 @@ renderNotes();
   const line = (l,v) => v ? '<dt>' + l + '</dt><dd>' + v + '</dd>' : '';
   const ask = t => '<a class="em-ask" href="mailto:' + EMAILS.join(',') + '?subject=' + encodeURIComponent('Pink Rabbit email feedback: ' + t) + '">Send feedback</a>';
   function openMail(c){
-    show('<h3>' + esc(c.t) + '</h3>' + stat(c.st) + '<dl class="em-dl">' + line('Send date', fmt(c.s, {weekday:'long', day:'numeric', month:'long'})) + line('Subject line', esc(c.sub)) +
+    show('<img src="' + pic(c) + '" alt="Matching Instagram post"><h3>' + esc(c.t) + '</h3>' + stat(c.st) + '<dl class="em-dl">' + line('Send date', fmt(c.s, {weekday:'long', day:'numeric', month:'long'})) + line('Subject line', esc(c.sub)) +
       line('What it\u2019s about', esc(c.d)) + line('Button', esc(c.cta)) + line('On Instagram', esc(c.tie)) +
       (c.perf ? line('Open rate', esc(c.perf[0])) + line('Click rate', esc(c.perf[1])) + line('Orders', esc(c.perf[2])) + line('Revenue', esc(c.perf[3])) : '') + '</dl>' + ask(c.t), 'email');
   }
@@ -2081,7 +2083,7 @@ renderNotes();
   const em = $('#emails');
   em.innerHTML = '<div class="mc-focus"><b>January</b>Rediscover Pink Rabbit: reintroduce the brand, explain the products and get people ready for February.</div>' +
     '<div class="mc-h"><h3>Monthly emails</h3><p>Four a month, matched to what we\u2019re posting. Tap one for details.</p></div><div class="em-list">' +
-    MAILS.map((c,i) => '<button type="button" class="em-row" data-mail="' + i + '"><time><b>' + fmt(c.s, {day:'numeric'}) + '</b>' + fmt(c.s, {month:'short'}) + '</time><span><b>' + esc(c.t) + '</b><i>' + esc(c.d) +
+    MAILS.map((c,i) => '<button type="button" class="em-row" data-mail="' + i + '"><time><b>' + fmt(c.s, {day:'numeric'}) + '</b>' + fmt(c.s, {month:'short'}) + '</time><img src="' + pic(c) + '" alt=""><span><b>' + esc(c.t) + '</b><i>' + esc(c.d) +
       '</i></span>' + stat(c.st) + '</button>').join('') + '</div>' +
     '<div class="mc-h"><h3>Automatic emails</h3><p>Always on once they\u2019re set up. Each one sends because of something a customer does.</p></div>' +
     AUTO.map((c,i) => '<div class="mc-week"><div><h4>' + esc(c.t) + '</h4><small>' + stat(c.st) + '</small></div><div class="mc-steps">' +
