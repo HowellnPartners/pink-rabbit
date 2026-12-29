@@ -680,7 +680,7 @@ button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--
         <div class="hero-main">
           <p class="eyebrow">Where we are</p>
           <h1>New year, <em>every version of you</em>.</h1>
-          <p>November&#8217;s best carousel is back to 1 January, the last ad before we pause for January and February. The December ads brought 7 sales from $565.71.</p>
+          <p>November&#8217;s best carousel is back to 1 January, and it brought 3 sales in its first two days, at $47.80 each. After that the ads pause for January and February.</p>
         </div>
         <div class="hero-side">
           <div class="big-count">
@@ -751,7 +751,7 @@ button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--
             <p class="eyebrow" style="color:rgba(246,239,234,.5)">Why the first 90 days are a test</p>
             <h4 style="font-family:var(--display);font-size:30px;font-weight:400;line-height:1.15;margin-top:8px">Learn who buys first, then scale what works.</h4>
             <p>The first 90 days are for finding out who buys Pink Rabbit and which ad makes them buy. Meta learns from a steady stream of purchases, and every change to a running ad restarts that learning. So we run fewer things for longer, and change one thing at a time. That way each result tells us something we can build on, rather than leaving us to guess which of several changes made the difference.</p>
-            <p>What a sale has cost so far: in September two campaigns split the budget and a sale cost $103.38. From 30 September one ad, left alone, brought 22 sales at $55.82 each, and in November the carousel brought them for $46.03. The December ads averaged $80.82.</p>
+            <p>What a sale has cost so far: in September two campaigns split the budget and a sale cost $103.38. From 30 September one ad, left alone, brought 22 sales at $55.82 each, and in November the carousel brought them for $46.03. The holiday ads averaged $80.82, and the New Year carousel is at $47.80 so far.</p>
           </div>
           <div class="aud-day">
             <div class="n num" id="audDay">50</div>
@@ -938,7 +938,7 @@ button.mc-row{width:100%;text-align:left}button.mc-row:hover{border-color:var(--
           <div class="road-row"><div class="when">20&#8211;30 Nov</div><div class="ph">Black Friday &#8594; Cyber Monday <span class="pill hold">Done</span></div><div class="what">15% off sitewide and any 3 lash styles for $60. One sale, a $60 order, from $486.24 across both offers.</div></div>
           <div class="road-row"><div class="when">7&#8211;20 Dec</div><div class="ph">The Holiday Edit <span class="pill hold">Done</span></div><div class="what">Santa, the ornaments and any 3 lash styles for $60. 7 sales from $565.71, with the ornaments lowest at $41.44 each.</div></div>
           <div class="road-row ms"><div class="when">Week of 14 Dec</div><div class="ph"><i></i>90-day review</div><div class="what">Who bought, which creative sold, what each sale cost, and Meta and Shopify sales side by side.</div></div>
-          <div class="road-row"><div class="when">27 Dec &#8211; 1 Jan</div><div class="ph">New Year: every version of you <span class="pill live">Live</span></div><div class="what">November&#8217;s carousel, back for the New Year. It brought sales at $46.03 each the first time.</div></div>
+          <div class="road-row"><div class="when">27 Dec &#8211; 1 Jan</div><div class="ph">New Year: every version of you <span class="pill live">Live</span></div><div class="what">November&#8217;s carousel, back for the New Year. It brought sales at $46.03 each the first time. To 28 December: 3 sales at $47.80 each.</div></div>
           <div class="road-row"><div class="when">Jan &#8211; Feb</div><div class="ph">Email + social <span class="pill prep">Planned</span></div><div class="what">Digital ads pause while we build traction through email marketing and social media.</div></div>
         </div>
         <p class="aud-small">Dates and steps are subject to change. Each one is planned around the results of the step before it, so if a test shows something new, the plan moves with it. Nothing new launches without agreeing it with you first.</p>
@@ -1192,6 +1192,7 @@ const CAMPAIGNS = [
     budget:'$110 / day',
     flight:'27 Dec \u2013 1 Jan',
     launch:'Sun 27 Dec',
+    result:'To 28 Dec: $143.41 spent \u00b7 3 purchases at $47.80 each \u00b7 44 link clicks \u00b7 1,466 reached',
     testing:'Whether November\u2019s carousel, which brought sales at $46.03 each, still sells at a higher budget and with purchases as the goal.',
     creative:['creative/web/ev-01.jpg','creative/web/ev-02.jpg','creative/web/ev-03.jpg'] }
 ];
@@ -1784,8 +1785,9 @@ const tipAttr = o => ' data-k="' + (TIPS.push(o) - 1) + '"';
 /* ---------- performance ----------
    Latest pull from Ads Manager. Update these after each report. */
 const METRICS = {
-  window:'Cost per sale, December ads',
+  window:'Cost per sale \u00b7 New Year to 28 December, the others final',
   tiles:[
+    ['New Year carousel','$47.80','3 sales \u00b7 $143.41 spent \u00b7 1,466 reached \u00b7 running'],
     ['Ornaments','$41.44','3 sales \u00b7 $124.31 spent \u00b7 1,073 reached'],
     ['3 for $60','$106.77','2 sales \u00b7 $213.53 spent \u00b7 1,501 reached'],
     ['Santa','$113.94','2 sales \u00b7 $227.87 spent \u00b7 1,202 reached']
@@ -1800,6 +1802,8 @@ $('#perfHint').textContent = METRICS.window;
 /* ---------- running log ----------
    Newest first. Add an entry each time there is something worth recording. */
 const LOG = [
+  {d:'29 Dec', by:'Brooke', t:'The New Year carousel: 3 sales in two days',
+   b:'The New Year carousel went live on 27 December. By the end of 28 December it had spent $143.41 and brought 3 sales at $47.80 each, reaching 1,466 people with 44 link clicks. That is close to the $46.03 the same carousel brought in November, and well below the $80.82 average of the holiday ads. It is only two days, so the cost can still move. It runs to the end of 1 January, then the digital ads pause for January and February.'},
   {d:'27 Dec', by:'Brooke', t:'The Christmas results, and one more ad for the New Year',
    b:'The December ads spent $565.71 and brought 7 sales, $80.82 each on average. The ornaments did best: Meta has since credited them with a third sale, which brings them to $41.44 each, the lowest cost per sale of any campaign so far. The 3-for-$60 ad brought 2 sales at $106.77 each and Santa 2 at $113.94 each. A correction to the last update: the red bow did not run, and the 3-for-$60 ad finished on 20 December, so no ads ran between then and 27 December. That budget goes into one last ad instead of the full kit. November\u2019s carousel, Lashes for every version of you, is back to 1 January at $110 a day. After that the digital ads pause for January and February.'},
   {d:'23 Dec', by:'Brooke', t:'January and February: email and social',
